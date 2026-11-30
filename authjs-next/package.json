@@ -13,12 +13,12 @@
 		"lint": "biome check .",
 		"typecheck": "tsc --noEmit",
 		"test": "playwright test",
-		"test:cypress": "START_SERVER_AND_TEST_INSECURE=1 start-server-and-test 'pnpm build && AUTH_URL=https://localhost:${HTTPS_PORT:-3443} pnpm start' http://localhost:${PORT:-3000} 'local-ssl-proxy --source ${HTTPS_PORT:-3443} --target ${PORT:-3000}' https://localhost:${HTTPS_PORT:-3443} 'cypress run'",
-		"test:selenium": "start-server-and-test 'pnpm build && pnpm start' http://localhost:${PORT:-3000} 'node --test selenium/sign-in.test.ts'",
+		"test:cypress": "START_SERVER_AND_TEST_INSECURE=1 start-server-and-test 'next build && AUTH_URL=https://localhost:${HTTPS_PORT:-3443} next start' http://localhost:${PORT:-3000} 'local-ssl-proxy --source ${HTTPS_PORT:-3443} --target ${PORT:-3000}' https://localhost:${HTTPS_PORT:-3443} 'cypress run'",
+		"test:selenium": "start-server-and-test 'next build && next start' http://localhost:${PORT:-3000} 'node --test selenium/sign-in.test.ts'",
 		"ci": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:cypress && pnpm test:selenium"
 	},
 	"dependencies": {
-		"@mockatoo/connect-authjs": "^0.2.0",
+		"@mockatoo/connect-authjs": "^0.3.0",
 		"next": "^16.4.6",
 		"next-auth": "5.0.0-beta.32",
 		"react": "^19.2.0",
