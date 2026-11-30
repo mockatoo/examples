@@ -17,7 +17,7 @@
 	},
 	"dependencies": {
 		"@sidebase/nuxt-auth": "^1.4.0",
-		"next-auth": "4.21.1",
+		"next-auth": "4.24.15",
 		"nuxt": "^4.7.0",
 		"vue": "^3.5.0"
 	},
@@ -28,5 +28,10 @@
 		"typescript": "^5.9.2",
 		"vue-tsc": "^3.1.0"
 	},
-	"packageManager": "pnpm@10.15.0"
+	"packageManager": "pnpm@10.15.0",
+	"pnpm": {
+		"patchedDependencies": {
+			"next-auth@4.24.15": "patches/next-auth@4.24.15.patch"
+		}
+	}
 }
