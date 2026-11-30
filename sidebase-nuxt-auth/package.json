@@ -1,0 +1,32 @@
+{
+	"name": "@mockatoo/example-sidebase-nuxt-auth",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"engines": {
+		"node": "24"
+	},
+	"scripts": {
+		"dev": "node --env-file-if-exists=.env.local node_modules/nuxt/bin/nuxt.mjs dev",
+		"build": "nuxt build",
+		"start": "node .output/server/index.mjs",
+		"lint": "biome check .",
+		"typecheck": "nuxt typecheck",
+		"test": "playwright test",
+		"ci": "pnpm lint && pnpm typecheck && pnpm test"
+	},
+	"dependencies": {
+		"@sidebase/nuxt-auth": "^1.4.0",
+		"next-auth": "4.21.1",
+		"nuxt": "^4.7.0",
+		"vue": "^3.5.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.4",
+		"@playwright/test": "^1.56.0",
+		"@types/node": "^24.0.0",
+		"typescript": "^5.9.2",
+		"vue-tsc": "^3.1.0"
+	},
+	"packageManager": "pnpm@10.15.0"
+}
