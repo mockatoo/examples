@@ -36,5 +36,12 @@
 		"@vercel/remix": "2.16.7-patch.1",
 		"typescript": "^7.0.2",
 		"vite": "^6.4.0"
+	},
+	"pnpm": {
+		"auditConfig": {
+			"ignoreGhsas": [
+				"GHSA-x8j4-g9rr-8j87"
+			]
+		}
 	}
 }

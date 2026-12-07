@@ -37,5 +37,10 @@
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3"
 	},
-	"packageManager": "pnpm@10.15.0"
+	"packageManager": "pnpm@10.15.0",
+	"pnpm": {
+		"overrides": {
+			"@mapbox/node-pre-gyp>tar": "^8.0.2"
+		}
+	}
 }
