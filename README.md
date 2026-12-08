@@ -18,6 +18,7 @@
   <a href="https://github.com/mockatoo/examples/actions/workflows/nuxt-auth-utils-nuxt.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/nuxt-auth-utils-nuxt.yml/badge.svg" alt="nuxt-auth-utils + Nuxt"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/sidebase-nuxt-auth.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/sidebase-nuxt-auth.yml/badge.svg" alt="NuxtAuth + Nuxt"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/authjs-sveltekit.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/authjs-sveltekit.yml/badge.svg" alt="Auth.js + SvelteKit"></a>
+  <a href="https://github.com/mockatoo/examples/actions/workflows/authjs-tanstack-start.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/authjs-tanstack-start.yml/badge.svg" alt="Auth.js + TanStack Start"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/better-auth-sveltekit.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/better-auth-sveltekit.yml/badge.svg" alt="Better Auth + SvelteKit"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/configurations.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/configurations.yml/badge.svg" alt="Configurations"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/oauth4webapi-hono.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/oauth4webapi-hono.yml/badge.svg" alt="oauth4webapi + Hono"></a>
@@ -43,6 +44,7 @@ Example applications and authentication configurations for [Mockatoo](https://mo
 - [NuxtAuth + Nuxt 4](sidebase-nuxt-auth/): JWT sessions with `@sidebase/nuxt-auth` and NextAuth v4's own providers pointed at the mock.
 - [Auth.js + Remix](authjs-remix/): JWT sessions with Auth.js Core and Remix resource routes.
 - [Auth.js + SvelteKit](authjs-sveltekit/): JWT sessions with Auth.js Core and SvelteKit server routes.
+- [Auth.js + TanStack Start](authjs-tanstack-start/): JWT sessions with Auth.js Core, `start-authjs` and TanStack Start server routes.
 - [Auth.js + Next.js](authjs-next/): JWT sessions with Auth.js.
 - [Better Auth + Next.js](better-auth-next/): cookie-based sessions with Better Auth’s provider-specific connectors.
 - [Better Auth + SvelteKit](better-auth-sveltekit/): cookie-based sessions with Better Auth’s provider-shaped Mockatoo connectors. For a new app, `npx sv add @mockatoo` ([`@mockatoo/sv`](https://github.com/mockatoo/sv)) sets up Better Auth with GitHub on the mock in one command; the [SvelteKit guide](https://mockatoo.globalunderdog.com/docs/sveltekit) covers both.
