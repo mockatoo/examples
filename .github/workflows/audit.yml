@@ -32,6 +32,8 @@ jobs:
             dir: authjs-remix
           - name: authjs-sveltekit
             dir: authjs-sveltekit
+          - name: authjs-tanstack-start
+            dir: authjs-tanstack-start
           - name: authlib-flask
             dir: authlib-flask
           - name: better-auth-next
