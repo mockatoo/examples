@@ -38,6 +38,8 @@ jobs:
             dir: better-auth-next
           - name: better-auth-sveltekit
             dir: better-auth-sveltekit
+          - name: better-auth-tanstack-start
+            dir: better-auth-tanstack-start
           - name: configurations
             dir: configurations
           - name: nuxt-auth-utils-nuxt
