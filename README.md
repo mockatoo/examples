@@ -18,15 +18,14 @@
   <a href="https://github.com/mockatoo/examples/actions/workflows/nuxt-auth-utils-nuxt.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/nuxt-auth-utils-nuxt.yml/badge.svg" alt="nuxt-auth-utils + Nuxt"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/sidebase-nuxt-auth.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/sidebase-nuxt-auth.yml/badge.svg" alt="NuxtAuth + Nuxt"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/authjs-sveltekit.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/authjs-sveltekit.yml/badge.svg" alt="Auth.js + SvelteKit"></a>
-  <a href="https://github.com/mockatoo/examples/actions/workflows/authjs-tanstack-start.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/authjs-tanstack-start.yml/badge.svg" alt="Auth.js + TanStack Start"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/better-auth-sveltekit.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/better-auth-sveltekit.yml/badge.svg" alt="Better Auth + SvelteKit"></a>
-  <a href="https://github.com/mockatoo/examples/actions/workflows/better-auth-tanstack-start.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/better-auth-tanstack-start.yml/badge.svg" alt="Better Auth + TanStack Start"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/configurations.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/configurations.yml/badge.svg" alt="Configurations"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/oauth4webapi-hono.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/oauth4webapi-hono.yml/badge.svg" alt="oauth4webapi + Hono"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/spring-security-spring-boot.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/spring-security-spring-boot.yml/badge.svg" alt="Spring Security + Spring Boot"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/authlib-flask.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/authlib-flask.yml/badge.svg" alt="Authlib + Flask"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/socialite-laravel.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/socialite-laravel.yml/badge.svg" alt="Laravel + Socialite"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/allauth-django.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/allauth-django.yml/badge.svg" alt="Django + allauth"></a>
+  <a href="https://github.com/mockatoo/examples/actions/workflows/audit.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/audit.yml/badge.svg" alt="Dependency audit"></a>
 </p>
 
 <p align="center">
@@ -45,11 +44,9 @@ Example applications and authentication configurations for [Mockatoo](https://mo
 - [NuxtAuth + Nuxt 4](sidebase-nuxt-auth/): JWT sessions with `@sidebase/nuxt-auth` and NextAuth v4's own providers pointed at the mock.
 - [Auth.js + Remix](authjs-remix/): JWT sessions with Auth.js Core and Remix resource routes.
 - [Auth.js + SvelteKit](authjs-sveltekit/): JWT sessions with Auth.js Core and SvelteKit server routes.
-- [Auth.js + TanStack Start](authjs-tanstack-start/): JWT sessions with Auth.js Core, `start-authjs` and TanStack Start server routes.
 - [Auth.js + Next.js](authjs-next/): JWT sessions with Auth.js.
 - [Better Auth + Next.js](better-auth-next/): cookie-based sessions with Better Auth’s provider-specific connectors.
 - [Better Auth + SvelteKit](better-auth-sveltekit/): cookie-based sessions with Better Auth’s provider-shaped Mockatoo connectors. For a new app, `npx sv add @mockatoo` ([`@mockatoo/sv`](https://github.com/mockatoo/sv)) sets up Better Auth with GitHub on the mock in one command; the [SvelteKit guide](https://mockatoo.globalunderdog.com/docs/sveltekit) covers both.
-- [Better Auth + TanStack Start](better-auth-tanstack-start/): cookie-based sessions with Better Auth’s provider-shaped Mockatoo connectors, a server function that reads the session in the route loader, and a Nitro build for Vercel.
 - [Hono + oauth4webapi](oauth4webapi-hono/): minimal framework example exercising raw OAuth/OIDC without an auth abstraction.
 - [Spring Security + Spring Boot](spring-security-spring-boot/): sign-in with all eight providers through an opt-in Mockatoo profile and Spring Security’s built-in OAuth2 client.
 - [Flask + Authlib](authlib-flask/): Sign-in with eight providers using the same Authlib clients for real and mock endpoints.

@@ -1,0 +1,63 @@
+name: Dependency audit
+# Runs after each export push, and weekly so newly published advisories
+# re-check the pinned lockfiles. Each example is its own pnpm root with its
+# own lockfile.
+#
+# sidebase-nuxt-auth is excluded: it pins and patches next-auth v4.24.15 for
+# NuxtAuth compatibility, and that dependency tree reports known advisories
+# the patch cannot address.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: allauth-django
+            dir: allauth-django
+          - name: authjs-next
+            dir: authjs-next
+          - name: authjs-nuxt
+            dir: authjs-nuxt
+          - name: authjs-remix
+            dir: authjs-remix
+          - name: authjs-sveltekit
+            dir: authjs-sveltekit
+          - name: authlib-flask
+            dir: authlib-flask
+          - name: better-auth-next
+            dir: better-auth-next
+          - name: better-auth-sveltekit
+            dir: better-auth-sveltekit
+          - name: configurations
+            dir: configurations
+          - name: nuxt-auth-utils-nuxt
+            dir: nuxt-auth-utils-nuxt
+          - name: oauth4webapi-hono
+            dir: oauth4webapi-hono
+          - name: socialite-laravel
+            dir: socialite-laravel
+          - name: spring-security-spring-boot
+            dir: spring-security-spring-boot
+    name: audit (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: ${{ matrix.dir }}/pnpm-lock.yaml
+      - run: pnpm --dir ${{ matrix.dir }} install --frozen-lockfile
+      - run: pnpm --dir ${{ matrix.dir }} audit --prod --audit-level high

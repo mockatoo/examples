@@ -1,9 +1,0 @@
-node_modules
-.output
-.nitro
-.tanstack
-.vercel
-dist
-.env.local
-test-results
-playwright-report
