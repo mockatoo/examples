@@ -1,7 +1,7 @@
 // Your app would switch on NODE_ENV, so production uses the real providers:
 //   const useMock = process.env.NODE_ENV !== "production";
-// This demo also runs the mock in production on Vercel, where NODE_ENV is
-// always "production", so its committed .env sets MOCKATOO_FORCE=true.
+// This demo's tests run a production build, where NODE_ENV is "production",
+// so its committed .env sets MOCKATOO_FORCE=true.
 // Delete that line from .env before you ship.
 const useMock =
 	process.env.NODE_ENV !== "production" ||
