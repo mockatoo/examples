@@ -1,0 +1,25 @@
+# Local Supabase stack for this example. Only the services sign-in needs run.
+project_id = "mockatoo-supabase-next"
+
+[auth]
+site_url = "http://localhost:3000"
+# Tests run the app on a random PORT.
+additional_redirect_urls = ["http://localhost:*/auth/callback"]
+
+[studio]
+enabled = false
+
+[inbucket]
+enabled = false
+
+[storage]
+enabled = false
+
+[realtime]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false
