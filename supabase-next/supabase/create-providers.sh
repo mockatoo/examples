@@ -48,6 +48,8 @@ microsoft=$(printf '{
 }' "$mockatoo")
 create "custom:mockatoo-microsoft" "$microsoft"
 
+# Apple requires response_mode=form_post when the email scope is requested;
+# Supabase Auth accepts the POST on its callback.
 apple=$(printf '{
   "identifier": "custom:mockatoo-apple",
   "name": "Mockatoo (Apple)",
@@ -55,6 +57,7 @@ apple=$(printf '{
   "client_id": "mockatoo",
   "client_secret": "mockatoo-secret",
   "issuer": "%s/apple",
-  "scopes": ["openid", "email"]
+  "scopes": ["openid", "email"],
+  "authorization_params": {"response_mode": "form_post"}
 }' "$mockatoo")
 create "custom:mockatoo-apple" "$apple"

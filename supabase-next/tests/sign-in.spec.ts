@@ -29,7 +29,9 @@ for (const provider of ["Google", "Microsoft", "Apple"]) {
 			await page.getByRole("button", { name: decision, exact: true }).click();
 
 			if (decision === "Deny") {
-				await expect(page.getByRole("alert")).toHaveText(/^Sign-in failed/);
+				await expect(
+					page.getByRole("alert").filter({ hasText: /^Sign-in failed/ }),
+				).toBeVisible();
 				await expect(signIn).toBeVisible();
 				return;
 			}

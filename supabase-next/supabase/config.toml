@@ -9,7 +9,7 @@ additional_redirect_urls = ["http://localhost:*/auth/callback"]
 [studio]
 enabled = false
 
-[inbucket]
+[local_smtp]
 enabled = false
 
 [storage]
