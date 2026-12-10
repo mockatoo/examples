@@ -63,5 +63,30 @@ Both Next.js examples include Playwright, Cypress, and Selenium tests.
 Use Node.js 24 and pnpm 10. Each example has its own README with setup and deployment instructions.
 
 Each example is its own pnpm project, with its own lockfile and Biome config, so you can copy one folder on its own. To validate one, run `pnpm install` and `pnpm run ci` in its folder: lint, typecheck and its sign-in tests. The tests need a test account's `MOCKATOO_TEST_EMAIL` and `MOCKATOO_TEST_PASSWORD`, and use `PORT` (default 3000) for the app.
+
+## Add Mockatoo to your app
+
+### With your agent
+
+Give your agent this prompt:
+
+```text
+Install the Mockatoo skill by running
+`npx skills add mockatoo/connectors --skill mockatoo`. Then run
+`npx -y @mockatoo/mockatoo@latest init` in this app’s directory and follow the
+skill to set up OAuth for local development and E2E tests. Verify sign-in and
+consent denial end to end.
+```
+
+### Manual setup
+
+Run in your app’s directory:
+
+```sh
+npx -y @mockatoo/mockatoo@latest init
+```
+
+It installs your connector and saves test credentials to `.env.local`.
+
 Connector source, documentation, and the agent skill live in
 [mockatoo/connectors](https://github.com/mockatoo/connectors).
