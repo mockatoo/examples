@@ -9,12 +9,13 @@
 		"dev": "next dev -p ${PORT:-3000}",
 		"build": "next build",
 		"start": "next start -p ${PORT:-3000}",
-		"supabase:start": "supabase start && sh supabase/create-providers.sh",
+		"supabase:providers": "sh supabase/create-providers.sh",
+		"supabase:start": "supabase start && pnpm supabase:providers",
 		"supabase:stop": "supabase stop",
 		"lint": "biome check .",
 		"typecheck": "tsc --noEmit",
 		"test": "playwright test",
-		"ci": "pnpm lint && pnpm typecheck && pnpm supabase:start && pnpm test"
+		"ci": "pnpm lint && pnpm typecheck && pnpm supabase:start && (pnpm test; code=$?; supabase stop --no-backup; exit $code)"
 	},
 	"dependencies": {
 		"@supabase/ssr": "^0.12.7",

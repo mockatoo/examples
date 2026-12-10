@@ -52,6 +52,8 @@ jobs:
             dir: socialite-laravel
           - name: spring-security-spring-boot
             dir: spring-security-spring-boot
+          - name: supabase-next
+            dir: supabase-next
     name: audit (${{ matrix.name }})
     steps:
       - uses: actions/checkout@v4

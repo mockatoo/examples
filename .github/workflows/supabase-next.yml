@@ -1,0 +1,32 @@
+name: Supabase Auth + Next.js
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - supabase-next/**
+      - .github/workflows/supabase-next.yml
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: supabase-next/pnpm-lock.yaml
+      # The example is its own pnpm root, with its own lockfile.
+      - run: pnpm --dir supabase-next install --frozen-lockfile
+      - run: pnpm --dir supabase-next exec playwright install --with-deps chromium
+      # Lint, typecheck, then the local Supabase stack (Docker) and the browser tests, the same steps local-ci runs.
+      - run: pnpm --dir supabase-next run ci
+        env:
+          MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+          MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
