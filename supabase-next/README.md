@@ -33,7 +33,7 @@ The [Supabase guide](https://mockatoo.globalunderdog.com/docs/supabase) walks th
 All three providers are Supabase custom OIDC providers created by `supabase/create-providers.sh`:
 
 - Google points at the Mockatoo issuer `/google`.
-- Microsoft points at a fixed single-tenant issuer, because Supabase checks the discovery document's issuer exactly and the multi-tenant `common` document names a `{tenantid}` placeholder. Microsoft sends no `email_verified` claim, so Supabase treats that email as unverified; sign-in works on the local stack, which needs no email confirmation.
+- Microsoft points at a fixed single-tenant issuer, because Supabase checks the discovery document's issuer exactly and the multi-tenant `common` document names a `{tenantid}` placeholder. Microsoft sends no `email_verified` claim; sign-in works on the local stack, which needs no email confirmation.
 - Apple sets `authorization_params` `response_mode=form_post`, which Apple requires when the email scope is requested.
 
 ## Not deployed
