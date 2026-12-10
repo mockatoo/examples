@@ -49,7 +49,7 @@ pnpm install
 pnpm supabase:start
 ```
 
-`pnpm supabase:start` starts the stack and creates the three Mockatoo providers. Copy `API_URL` and `PUBLISHABLE_KEY` from `pnpm exec supabase status` into `.env.local`:
+`pnpm supabase:start` starts the stack and creates the three Mockatoo providers. Copy `API_URL` and `PUBLISHABLE_KEY` from `pnpm exec supabase status -o env` into `.env.local`:
 
 ```sh
 NEXT_PUBLIC_SUPABASE_URL=<API_URL>
