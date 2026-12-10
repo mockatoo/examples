@@ -73,11 +73,9 @@ Connector source, documentation, and the agent skill live in
 Give your agent this prompt:
 
 ```text
-Install the Mockatoo skill by running
-`npx skills add mockatoo/connectors --skill mockatoo`. Then run
-`npx -y @mockatoo/mockatoo@latest init` in this app's directory and follow the
-skill to set up OAuth for local development and E2E tests. Verify sign-in and
-consent denial end to end.
+Run `npx -y @mockatoo/mockatoo@latest init --install-skill` in this app's
+directory, then follow the Mockatoo skill it installs to set up OAuth for local
+development and E2E tests. Verify sign-in and consent denial end to end.
 ```
 
 ### Manual setup
