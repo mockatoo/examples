@@ -6,7 +6,7 @@ export function supabaseEnv() {
 	const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 	if (!url || !key)
 		throw new Error(
-			"Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local. Copy both from `pnpm exec supabase status`.",
+			"Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local. `pnpm supabase:providers` prints both.",
 		);
 	return { url, key };
 }

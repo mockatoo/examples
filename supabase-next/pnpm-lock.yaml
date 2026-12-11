@@ -27,6 +27,9 @@ importers:
       '@biomejs/biome':
         specifier: ^2.6.4
         version: 2.6.10
+      '@mockatoo/mockatoo':
+        specifier: ^0.3.0
+        version: 0.3.0
       '@playwright/test':
         specifier: ^1.56.0
         version: 1.66.0
@@ -267,6 +270,11 @@ packages:
     engines: {node: '>=20.9.0'}
     cpu: [x64]
     os: [win32]
+
+  '@mockatoo/mockatoo@0.3.0':
+    resolution: {integrity: sha512-GB01CkW0C7kYUlkDg0LNLdTCFITlnfeprNJw7ODjDNTrQ6X6/nWWT08B2PB+wObaSbwjQ6qsJK5Z7wbdVfZYGA==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@next/env@16.5.1':
     resolution: {integrity: sha512-D1m3eyvnEKz7i2HtYrcghprEvR5WGLI1AfVaWRmJzdWy2glqibp9r03UGhdqyR5XVKmLVvn7eABIvDDe622CgA==}
@@ -910,6 +918,8 @@ snapshots:
 
   '@img/sharp-win32-x64@0.35.6':
     optional: true
+
+  '@mockatoo/mockatoo@0.3.0': {}
 
   '@next/env@16.5.1': {}
 

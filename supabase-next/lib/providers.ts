@@ -6,7 +6,8 @@
 const useMock =
 	process.env.NODE_ENV !== "production" ||
 	process.env.MOCKATOO_FORCE === "true";
-// The mock providers are created by supabase/create-providers.sh.
+// `mockatoo supabase init` (run by `pnpm supabase:providers`) creates the
+// custom providers.
 
 export const providers = [
 	{

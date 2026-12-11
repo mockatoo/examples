@@ -9,7 +9,7 @@
 		"dev": "next dev -p ${PORT:-3000}",
 		"build": "next build",
 		"start": "next start -p ${PORT:-3000}",
-		"supabase:providers": "sh supabase/create-providers.sh",
+		"supabase:providers": "mockatoo supabase init",
 		"supabase:start": "supabase start && pnpm supabase:providers",
 		"supabase:stop": "supabase stop",
 		"lint": "biome check .",
@@ -26,6 +26,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.4",
+		"@mockatoo/mockatoo": "^0.3.0",
 		"@playwright/test": "^1.56.0",
 		"@types/node": "^24.0.0",
 		"@types/react": "^19.0.0",

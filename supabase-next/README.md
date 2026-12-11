@@ -24,13 +24,13 @@
 
 # Supabase Auth + Next.js
 
-Sign in with Google, Microsoft, and Apple through Supabase Auth's `signInWithOAuth`, run server-side in a Next.js server action with the PKCE flow. The `@supabase/ssr` cookie adapter stores the PKCE verifier and the session in cookies, and the callback route exchanges the code for a session. Mockatoo is registered as Supabase custom OIDC providers, so there is no connector package: auth setup lives in `lib/providers.ts` and `supabase/create-providers.sh`.
+Sign in with Google, Microsoft, and Apple through Supabase Auth's `signInWithOAuth`, run server-side in a Next.js server action with the PKCE flow. The `@supabase/ssr` cookie adapter stores the PKCE verifier and the session in cookies, and the callback route exchanges the code for a session. Mockatoo is registered as Supabase custom OIDC providers, so there is no connector package: auth setup lives in `lib/providers.ts`, and `mockatoo supabase init` (from the `@mockatoo/mockatoo` dev dependency) creates the three providers.
 
 The [Supabase guide](https://mockatoo.globalunderdog.com/docs/supabase) walks through the setup.
 
 ## Providers
 
-All three providers are Supabase custom OIDC providers created by `supabase/create-providers.sh`:
+All three are Supabase custom OIDC providers created by `mockatoo supabase init`:
 
 - Google points at the Mockatoo issuer `/google`.
 - Microsoft points at a fixed single-tenant issuer, because Supabase checks the discovery document's issuer exactly and the multi-tenant `common` document names a `{tenantid}` placeholder. Microsoft sends no `email_verified` claim; sign-in works on the local stack, which needs no email confirmation.
@@ -49,11 +49,11 @@ pnpm install
 pnpm supabase:start
 ```
 
-`pnpm supabase:start` starts the stack and creates the three Mockatoo providers. Copy `API_URL` and `PUBLISHABLE_KEY` from `pnpm exec supabase status -o env` into `.env.local`:
+`pnpm supabase:start` starts the stack, creates the three Mockatoo providers and prints the Supabase URL and publishable key. Copy them into `.env.local`:
 
 ```sh
-NEXT_PUBLIC_SUPABASE_URL=<API_URL>
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<PUBLISHABLE_KEY>
+NEXT_PUBLIC_SUPABASE_URL=<Supabase URL>
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<Publishable key>
 ```
 
 Then run `pnpm dev` and open http://localhost:3000. `supabase db reset` deletes the custom providers; rerun `pnpm supabase:providers` to recreate them. When you're done, `pnpm supabase:stop` stops the stack. `pnpm run ci` starts the stack for lint, typecheck and the tests, and stops it when they finish, pass or fail.
