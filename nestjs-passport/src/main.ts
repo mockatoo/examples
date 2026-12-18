@@ -42,7 +42,19 @@ const page = (email?: string, error?: string) => {
 		: `<p>Choose a provider to sign in through Mockatoo's standard OAuth flow.</p>${alert}<form method="get" action="/auth/${defaultProvider}"><button type="submit">Sign in</button></form><div class="providers">${providerButtons}</div>`;
 	return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NestJS + Passport</title><style>
 body{margin:0;background:#f4f5f2;color:#202a37;font:16px/1.6 system-ui,sans-serif}main{max-width:500px;margin:12vh auto;padding:32px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #163c2e12}h1{font-size:28px;margin:.2rem 0 1rem}p{overflow-wrap:anywhere}.providers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:1rem}button{background:#204f3d;color:#fff;border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer}button:hover{background:#163c2e}button:focus-visible{outline:3px solid #78af92;outline-offset:3px}.provider{width:100%;display:flex;align-items:center;justify-content:center;gap:.55rem;background:#fff;color:#204f3d;border:1px solid #c9d8ce;padding:.7rem .35rem;font-size:.9rem}.provider:hover{background:#edf4ef}.logo{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e4ede7;color:#204f3d;font-size:.8rem;font-weight:800}.error{color:#8a2222;background:#fff0f0;border:1px solid #e5bcbc;border-radius:8px;padding:.7rem}.signed-in{margin-bottom:1.5rem}@media(max-width:540px){main{margin:24px;padding:24px}.providers{grid-template-columns:1fr}}
-</style></head><body><main><p>Framework example</p><h1>NestJS + Passport</h1>${content}</main></body></html>`;
+</style></head><body><main><p>Framework example</p><h1>NestJS + Passport</h1>${content}</main><script>
+for (const button of document.querySelectorAll("form button")) {
+	const label = button.innerHTML;
+	button.form.addEventListener("submit", () => {
+		button.disabled = true;
+		button.textContent = "Please wait…";
+	});
+	window.addEventListener("pageshow", () => {
+		button.disabled = false;
+		button.innerHTML = label;
+	});
+}
+</script></body></html>`;
 };
 
 @Controller()

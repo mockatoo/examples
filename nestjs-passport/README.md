@@ -31,8 +31,9 @@ email and signs out. `src/auth.ts` is the complete provider setup: OIDC
 providers use their discovery documents, while OAuth-only providers use their
 standard authorization, token, and profile endpoints.
 
-The committed `.env` enables Mockatoo even in production-style runs. This demo
-uses signed, cookie-based Passport sessions, so it needs no database. It is
+The committed `.env` enables Mockatoo even in production-style runs. The app
+sets `PassportModule.register({ session: false })`; its sessions are signed,
+cookie-based `cookie-session` sessions, so it needs no database. It is
 intended for local development and CI rather than a Vercel deployment: the
 NestJS Express server is a conventional long-running Node process, not a
 Vercel-native function. For a deployed app, keep the same Passport setup but

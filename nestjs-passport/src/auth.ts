@@ -16,6 +16,7 @@ type ProviderDefinition = {
 	authorizationURL?: string;
 	tokenURL?: string;
 	userInfoURL?: string;
+	emailURL?: string;
 	scope: string;
 	clientEnv: string;
 };
@@ -49,6 +50,7 @@ const definitions: ProviderDefinition[] = [
 		authorizationURL: "https://github.com/login/oauth/authorize",
 		tokenURL: "https://github.com/login/oauth/access_token",
 		userInfoURL: "https://api.github.com/user",
+		emailURL: "https://api.github.com/user/emails",
 		scope: "read:user user:email",
 		clientEnv: "GITHUB",
 	},
@@ -246,6 +248,7 @@ async function registerOidc(
 				nonce: provider.id === "linkedin" ? undefined : "enabled",
 				responseMode: provider.id === "apple" ? "form_post" : undefined,
 				sessionKey: `openidconnect:${provider.id}`,
+				// SameSite=Lax cookies are not sent on Apple's cross-site form_post.
 				store:
 					provider.id === "apple"
 						? new StatelessStateStore(stateSecret)
@@ -287,6 +290,7 @@ async function registerOAuth2(provider: Provider, config: ProviderDefinition) {
 								Authorization: `Basic ${Buffer.from(`${provider.clientID}:${provider.clientSecret}`).toString("base64")}`,
 							}
 						: undefined,
+				sessionKey: `oauth2:${provider.id}`,
 				skipUserProfile: true,
 			},
 			async (
@@ -303,7 +307,7 @@ async function registerOAuth2(provider: Provider, config: ProviderDefinition) {
 					let email = emailFromProfile(value);
 					if (!email && provider.id === "github") {
 						const emails = await profile(
-							"https://api.github.com/user/emails",
+							required(config.emailURL, "email URL"),
 							accessToken,
 						);
 						if (Array.isArray(emails)) {
@@ -327,10 +331,15 @@ async function registerOAuth2(provider: Provider, config: ProviderDefinition) {
 }
 
 export async function configurePassport() {
+	// Your app would switch on NODE_ENV, so production uses the real providers:
+	//   const useMock = process.env.NODE_ENV !== "production";
+	// This demo runs locally and in CI; its production-style CI build has NODE_ENV
+	// set to "production", so its committed .env sets MOCKATOO_FORCE=true.
+	const stateSecret = required(process.env.SESSION_SECRET, "SESSION_SECRET");
 	const useMock =
 		process.env.NODE_ENV !== "production" ||
 		process.env.MOCKATOO_FORCE === "true";
-	const stateSecret = required(process.env.SESSION_SECRET, "SESSION_SECRET");
+	// Optional origin override for Mockatoo's own tests; unset uses the hosted service.
 	const origin =
 		process.env.MOCKATOO_URL || "https://app.mockatoo.globalunderdog.com";
 	const next: Provider[] = [];
@@ -380,6 +389,10 @@ export async function configurePassport() {
 									: "/facebook/graph/me?fields=id,name,email",
 							origin,
 						).href,
+						emailURL:
+							definition.id === "github"
+								? new URL("/github/api/v3/user/emails", origin).href
+								: undefined,
 					}
 				: definition;
 			await registerOAuth2(provider, config);
