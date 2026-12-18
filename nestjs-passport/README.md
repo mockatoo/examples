@@ -31,13 +31,17 @@ email and signs out. `src/auth.ts` is the complete provider setup: OIDC
 providers use their discovery documents, while OAuth-only providers use their
 standard authorization, token, and profile endpoints.
 
-The committed `.env` enables Mockatoo even in production-style runs. The app
-sets `PassportModule.register({ session: false })`; its sessions are signed,
+The app runs the mock whenever `NODE_ENV` isn't `production`, which covers
+`pnpm dev` and the compiled server in CI. In a production deployment it reads
+each provider's real credentials from its variables. The app sets
+`PassportModule.register({ session: false })`; its sessions are signed,
 cookie-based `cookie-session` sessions, so it needs no database. It is
 intended for local development and CI rather than a Vercel deployment: the
 NestJS Express server is a conventional long-running Node process, not a
 Vercel-native function. For a deployed app, keep the same Passport setup but
-export a serverless handler and use a production session strategy.
+export a serverless handler and use a production session strategy. The
+[NestJS guide](https://mockatoo.globalunderdog.com/docs/nestjs) walks through
+the setup.
 
 ## Run locally
 
@@ -76,9 +80,9 @@ and `/github/api/v3/user`; Facebook uses `/facebook/dialog/oauth`,
 
 ## Before using real providers
 
-Delete `MOCKATOO_FORCE` from `.env`. During development the mock remains active;
-in production the app then reads each provider's real credentials from its
-variables. Never commit those values. Callback URLs are
+Deploy with `NODE_ENV=production`. During development and in CI the mock
+remains active; a production run then reads each provider's real credentials
+from its variables. Never commit those values. Callback URLs are
 `https://<your-domain>/auth/<provider>/callback`.
 
 | Provider | Variables |

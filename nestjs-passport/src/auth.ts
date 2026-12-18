@@ -333,8 +333,8 @@ async function registerOAuth2(provider: Provider, config: ProviderDefinition) {
 export async function configurePassport() {
 	// Your app would switch on NODE_ENV, so production uses the real providers:
 	//   const useMock = process.env.NODE_ENV !== "production";
-	// This demo runs locally and in CI; its production-style CI build has NODE_ENV
-	// set to "production", so its committed .env sets MOCKATOO_FORCE=true.
+	// This demo runs locally and in CI with NODE_ENV unset, so the mock stays
+	// active; a deployment that sets NODE_ENV=production uses the real providers.
 	const stateSecret = required(process.env.SESSION_SECRET, "SESSION_SECRET");
 	const useMock =
 		process.env.NODE_ENV !== "production" ||
