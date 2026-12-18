@@ -1,0 +1,31 @@
+name: NestJS + Passport
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - nestjs-passport/**
+      - .github/workflows/nestjs-passport.yml
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: nestjs-passport/pnpm-lock.yaml
+      - run: pnpm --dir nestjs-passport install --frozen-lockfile
+      - name: Generate runtime secret
+        run: echo "SESSION_SECRET=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: pnpm --dir nestjs-passport exec playwright install --with-deps chromium
+      - run: pnpm --dir nestjs-passport run ci
+        env:
+          MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+          MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}

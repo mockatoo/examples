@@ -48,6 +48,8 @@ jobs:
             dir: nuxt-auth-utils-nuxt
           - name: oauth4webapi-hono
             dir: oauth4webapi-hono
+          - name: nestjs-passport
+            dir: nestjs-passport
           - name: socialite-laravel
             dir: socialite-laravel
           - name: spring-security-spring-boot

@@ -23,6 +23,7 @@
   <a href="https://github.com/mockatoo/examples/actions/workflows/better-auth-tanstack-start.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/better-auth-tanstack-start.yml/badge.svg" alt="Better Auth + TanStack Start"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/configurations.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/configurations.yml/badge.svg" alt="Configurations"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/oauth4webapi-hono.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/oauth4webapi-hono.yml/badge.svg" alt="oauth4webapi + Hono"></a>
+  <a href="https://github.com/mockatoo/examples/actions/workflows/nestjs-passport.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/nestjs-passport.yml/badge.svg" alt="NestJS + Passport"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/spring-security-spring-boot.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/spring-security-spring-boot.yml/badge.svg" alt="Spring Security + Spring Boot"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/authlib-flask.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/authlib-flask.yml/badge.svg" alt="Authlib + Flask"></a>
   <a href="https://github.com/mockatoo/examples/actions/workflows/socialite-laravel.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/socialite-laravel.yml/badge.svg" alt="Laravel + Socialite"></a>
@@ -53,6 +54,7 @@ Example applications and authentication configurations for [Mockatoo](https://mo
 - [Better Auth + SvelteKit](better-auth-sveltekit/): cookie-based sessions with Better Auth’s provider-shaped Mockatoo connectors. For a new app, `npx sv add @mockatoo` ([`@mockatoo/sv`](https://github.com/mockatoo/sv)) sets up Better Auth with GitHub on the mock in one command; the [SvelteKit guide](https://mockatoo.globalunderdog.com/docs/sveltekit) covers both.
 - [Better Auth + TanStack Start](better-auth-tanstack-start/): cookie-based sessions with Better Auth’s provider-shaped Mockatoo connectors, a server function that reads the session in the route loader, and a Nitro build for Vercel.
 - [Hono + oauth4webapi](oauth4webapi-hono/): minimal framework example exercising raw OAuth/OIDC without an auth abstraction.
+- [NestJS + Passport](nestjs-passport/): signed cookie sessions with Passport's generic OIDC and OAuth2 strategies.
 - [Spring Security + Spring Boot](spring-security-spring-boot/): sign-in with all eight providers through an opt-in Mockatoo profile and Spring Security’s built-in OAuth2 client.
 - [Flask + Authlib](authlib-flask/): Sign-in with eight providers using the same Authlib clients for real and mock endpoints.
 - [Laravel + Socialite](socialite-laravel/): Sign-in with eight providers using Socialite and encrypted cookie sessions.
