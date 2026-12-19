@@ -33,12 +33,15 @@ no database.
 
 This example is local and CI only. Phoenix's conventional long-running server is
 not Vercel-native. Use a normal Phoenix host for deployment and move the session
-secret to that host's secret manager.
+secret to that host's secret manager. The
+[Phoenix guide](https://mockatoo.globalunderdog.com/docs/phoenix) walks through
+the setup.
 
 ## Run locally
 
 Install Elixir 1.14 with OTP 24, Node.js 24, and pnpm 10. Create `.env.local`
-with a generated `SESSION_SECRET` and your Mockatoo test credentials:
+with a generated `SESSION_SECRET` (at least 64 characters) and your Mockatoo
+test credentials:
 
 ```sh
 printf 'SESSION_SECRET=%s\n' "$(openssl rand -base64 48)" > .env.local

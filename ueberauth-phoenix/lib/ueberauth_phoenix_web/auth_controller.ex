@@ -13,26 +13,10 @@ defmodule UeberauthPhoenixWeb.AuthController do
   def callback(%{assigns: %{ueberauth_failure: failure}} = conn, _params) do
     require Logger
     Logger.error("Ueberauth failure: #{inspect(failure)}")
-    require Logger
-
-    Logger.error(
-      "BRANCH: failure=" <>
-        if(Map.has_key?(conn.assigns, :ueberauth_failure), do: "yes", else: "no") <>
-        " auth=" <> if(Map.has_key?(conn.assigns, :ueberauth_auth), do: "yes", else: "no")
-    )
-
     redirect(conn, to: "/?error=sign-in")
   end
 
   def callback(conn, _params) do
-    require Logger
-
-    Logger.error(
-      "BRANCH: failure=" <>
-        if(Map.has_key?(conn.assigns, :ueberauth_failure), do: "yes", else: "no") <>
-        " auth=" <> if(Map.has_key?(conn.assigns, :ueberauth_auth), do: "yes", else: "no")
-    )
-
     redirect(conn, to: "/?error=sign-in")
   end
 end

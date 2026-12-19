@@ -6,9 +6,9 @@
 		"node": "24"
 	},
 	"scripts": {
-		"dev": "node --env-file-if-exists=.env --env-file-if-exists=.env.local -e \"process.exit(require('node:child_process').spawnSync('mix', ['phx.server'], {stdio: 'inherit', shell: true}).status ?? 1)\"",
+		"dev": "pnpm build && node --env-file-if-exists=.env --env-file-if-exists=.env.local -e \"process.exit(require('node:child_process').spawnSync('mix', ['phx.server'], {stdio: 'inherit', shell: true}).status ?? 1)\"",
 		"build": "mix deps.get && mix compile",
-		"start": "node --env-file-if-exists=.env --env-file-if-exists=.env.local -e \"process.exit(require('node:child_process').spawnSync('mix', ['phx.server'], {stdio: 'inherit', shell: true}).status ?? 1)\"",
+		"start": "pnpm build && node --env-file-if-exists=.env --env-file-if-exists=.env.local -e \"process.exit(require('node:child_process').spawnSync('mix', ['phx.server'], {stdio: 'inherit', shell: true}).status ?? 1)\"",
 		"lint": "biome check . && mix format --check-formatted",
 		"typecheck": "tsc --noEmit && mix deps.get && mix compile --warnings-as-errors",
 		"test": "playwright test",
