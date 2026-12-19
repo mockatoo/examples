@@ -25,8 +25,8 @@
 # Ueberauth + Phoenix
 
 A Phoenix app using Ueberauth's Google, GitHub, Apple, and Facebook strategies.
-In development and CI, the strategies point their authorization, token, and
-profile endpoints at Mockatoo. Small strategy wrappers keep Ueberauth's provider
+In development and CI, the strategies point their authorization and token
+endpoints at Mockatoo. Small strategy wrappers keep Ueberauth's provider
 implementations while adapting Mockatoo's Apple client authentication and
 Google ID-token profile. The app uses Phoenix's signed cookie session and needs
 no database.

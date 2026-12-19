@@ -29,9 +29,10 @@ defmodule UeberauthPhoenix.MockGoogle do
 
   def handle_callback!(conn) do
     if mock_mode?() do
-      # Mock-only: skip the userinfo call and read the claims from the
-      # mock-signed id_token instead. Real mode delegates below, where the
-      # strategy fetches Google's userinfo endpoint itself.
+      # Mock-only: the real callback's userinfo call fails against real
+      # Google, so its result is replaced with the claims from the
+      # mock-signed id_token. Real mode delegates below, where the strategy
+      # fetches Google's userinfo endpoint itself.
       result = Ueberauth.Strategy.Google.handle_callback!(conn)
 
       case result.private[:google_token] do
@@ -75,10 +76,11 @@ end
 defmodule UeberauthPhoenix.MockApple do
   import UeberauthPhoenix.MockStrategies, only: [mock_mode?: 0]
 
-  # Mock-only: the real strategy signs its client secret as an Apple JWT from a
-  # private key a test environment doesn't have, so the token exchange is
-  # hand-rolled and the mock-signed id_token claims are read without
-  # verification. Real mode delegates to the real strategy, which verifies.
+  # Mock-only: Apple's token endpoint requires a client secret signed as a
+  # JWT from a private key a test environment doesn't have, so the token
+  # exchange is hand-rolled and the mock-signed id_token claims are read
+  # without verification. Real mode delegates to the real strategy, which
+  # verifies.
   def default_options,
     do: UeberauthPhoenix.MockStrategies.default_options(:apple, Ueberauth.Strategy.Apple)
 
