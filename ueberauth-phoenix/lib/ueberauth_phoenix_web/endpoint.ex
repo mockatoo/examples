@@ -8,7 +8,7 @@ defmodule UeberauthPhoenixWeb.Endpoint do
     same_site: "Lax"
   ]
 
-  plug(Plug.Static, at: "/", from: :ueberauth_phoenix, only: ~w(assets mockatoo-logo.png))
+  plug(Plug.Static, at: "/", from: :ueberauth_phoenix, only: ~w(assets))
   plug(Plug.Session, @session_options)
   plug(Plug.Parsers, parsers: [:urlencoded], pass: ["*/*"])
   plug(UeberauthPhoenixWeb.FetchSession)

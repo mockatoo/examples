@@ -6,11 +6,11 @@
 		"node": "24"
 	},
 	"scripts": {
-		"dev": "set -a; [ ! -f .env ] || . ./.env; [ ! -f .env.local ] || . ./.env.local; set +a; : \"${SESSION_SECRET:?Set SESSION_SECRET in .env.local}\"; mix phx.server",
+		"dev": "node --env-file-if-exists=.env --env-file-if-exists=.env.local -e \"process.exit(require('node:child_process').spawnSync('mix', ['phx.server'], {stdio: 'inherit', shell: true}).status ?? 1)\"",
 		"build": "mix compile",
-		"start": "set -a; [ ! -f .env ] || . ./.env; [ ! -f .env.local ] || . ./.env.local; set +a; : \"${SESSION_SECRET:?Set SESSION_SECRET in .env.local}\"; mix phx.server",
+		"start": "node --env-file-if-exists=.env --env-file-if-exists=.env.local -e \"process.exit(require('node:child_process').spawnSync('mix', ['phx.server'], {stdio: 'inherit', shell: true}).status ?? 1)\"",
 		"lint": "biome check . && mix format --check-formatted",
-		"typecheck": "mix compile --warnings-as-errors",
+		"typecheck": "tsc --noEmit && mix compile --warnings-as-errors",
 		"test": "playwright test",
 		"ci": "pnpm lint && pnpm typecheck && pnpm test"
 	},

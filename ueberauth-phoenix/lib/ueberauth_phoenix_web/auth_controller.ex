@@ -13,21 +13,26 @@ defmodule UeberauthPhoenixWeb.AuthController do
   def callback(%{assigns: %{ueberauth_failure: failure}} = conn, _params) do
     require Logger
     Logger.error("Ueberauth failure: #{inspect(failure)}")
-    failed_response(conn)
+    require Logger
+
+    Logger.error(
+      "BRANCH: failure=" <>
+        if(Map.has_key?(conn.assigns, :ueberauth_failure), do: "yes", else: "no") <>
+        " auth=" <> if(Map.has_key?(conn.assigns, :ueberauth_auth), do: "yes", else: "no")
+    )
+
+    redirect(conn, to: "/?error=sign-in")
   end
 
   def callback(conn, _params) do
-    failed_response(conn)
-  end
+    require Logger
 
-  defp failed_response(conn) do
-    body = """
-    <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign-in failed</title></head>
-    <body><main><p role="alert">Sign-in failed. Try again.</p><a href="/">Back to sign in</a></main></body></html>
-    """
+    Logger.error(
+      "BRANCH: failure=" <>
+        if(Map.has_key?(conn.assigns, :ueberauth_failure), do: "yes", else: "no") <>
+        " auth=" <> if(Map.has_key?(conn.assigns, :ueberauth_auth), do: "yes", else: "no")
+    )
 
-    conn
-    |> Plug.Conn.put_resp_content_type("text/html")
-    |> Plug.Conn.send_resp(200, body)
+    redirect(conn, to: "/?error=sign-in")
   end
 end

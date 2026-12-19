@@ -33,7 +33,9 @@ defmodule UeberauthPhoenix.MixProject do
       {:ueberauth_google, "0.12.1"},
       {:ueberauth_github, "0.8.3"},
       {:ueberauth_apple, "0.6.1"},
-      {:ueberauth_facebook, "0.10.0"}
+      {:ueberauth_facebook, "0.10.0"},
+      {:httpoison, "~> 2.3"},
+      {:oauth2, "~> 2.1"}
     ]
   end
 

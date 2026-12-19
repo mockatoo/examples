@@ -54,7 +54,8 @@ denial, email display, and sign-out. Set `PORT` to use another port.
 ## Use real providers
 
 Remove `MOCKATOO_FORCE=true` from `.env`, set `NODE_ENV=production`, and supply
-credentials for the providers you want to use. Register each callback as
+credentials for all four providers (the app raises at startup if one is
+missing). Register each callback as
 `https://<your-domain>/auth/<provider>/callback`.
 
 | Provider | Environment variables |
