@@ -36,6 +36,8 @@ jobs:
             dir: authjs-tanstack-start
           - name: authlib-flask
             dir: authlib-flask
+          - name: ueberauth-phoenix
+            dir: ueberauth-phoenix
           - name: better-auth-next
             dir: better-auth-next
           - name: better-auth-sveltekit
