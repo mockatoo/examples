@@ -83,7 +83,11 @@ if use_mock do
 end
 
 secret_key_base =
-  System.get_env("SESSION_SECRET") || raise "Set SESSION_SECRET before starting the app"
+  System.get_env("SESSION_SECRET")
+  |> case do
+    secret when is_binary(secret) and byte_size(secret) >= 64 -> secret
+    _ -> raise "Set SESSION_SECRET to at least 64 characters in .env.local"
+  end
 
 port = String.to_integer(System.get_env("PORT") || "3000")
 
