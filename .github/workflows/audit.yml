@@ -38,6 +38,8 @@ jobs:
             dir: authlib-flask
           - name: ueberauth-phoenix
             dir: ueberauth-phoenix
+          - name: omniauth-rails
+            dir: omniauth-rails
           - name: better-auth-next
             dir: better-auth-next
           - name: better-auth-sveltekit

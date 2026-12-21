@@ -1,0 +1,34 @@
+name: OmniAuth + Rails
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - omniauth-rails/**
+      - .github/workflows/omniauth-rails.yml
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: omniauth-rails/pnpm-lock.yaml
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+      - run: pnpm --dir omniauth-rails install --frozen-lockfile
+      - name: Generate runtime secret
+        run: echo "SESSION_SECRET=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: pnpm --dir omniauth-rails exec playwright install --with-deps chromium
+      - run: pnpm --dir omniauth-rails run ci
+        env:
+          MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+          MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}

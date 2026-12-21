@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= @email ? "Signed in" : "Sign in" %> · OmniAuth + Rails</title>
+    <%= csrf_meta_tags %>
+    <link rel="stylesheet" href="/assets/app.css">
+  </head>
+  <body>
+    <%= yield %>
+  </body>
+</html>

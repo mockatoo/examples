@@ -1,0 +1,9 @@
+node_modules/
+vendor/bundle/
+.bundle/
+tmp/
+log/
+.env.local
+test-results/
+playwright-report/
+!.env
