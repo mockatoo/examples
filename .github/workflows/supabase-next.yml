@@ -2,10 +2,11 @@ name: Supabase Auth + Next.js
 on:
   push:
     branches: [main]
+    paths:
+      - supabase-next/**
   pull_request:
     paths:
       - supabase-next/**
-      - .github/workflows/supabase-next.yml
 permissions:
   contents: read
 jobs:

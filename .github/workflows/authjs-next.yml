@@ -2,10 +2,11 @@ name: Auth.js + Next.js
 on:
   push:
     branches: [main]
+    paths:
+      - authjs-next/**
   pull_request:
     paths:
       - authjs-next/**
-      - .github/workflows/authjs-next.yml
 permissions:
   contents: read
 jobs:

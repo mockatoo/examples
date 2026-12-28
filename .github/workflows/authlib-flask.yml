@@ -2,10 +2,11 @@ name: Authlib + Flask
 on:
   push:
     branches: [main]
+    paths:
+      - authlib-flask/**
   pull_request:
     paths:
       - authlib-flask/**
-      - .github/workflows/authlib-flask.yml
 permissions:
   contents: read
 jobs:

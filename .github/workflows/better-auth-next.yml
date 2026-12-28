@@ -2,10 +2,11 @@ name: Better Auth + Next.js
 on:
   push:
     branches: [main]
+    paths:
+      - better-auth-next/**
   pull_request:
     paths:
       - better-auth-next/**
-      - .github/workflows/better-auth-next.yml
 permissions:
   contents: read
 jobs:

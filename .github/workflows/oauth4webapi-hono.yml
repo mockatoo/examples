@@ -2,10 +2,11 @@ name: oauth4webapi + Hono
 on:
   push:
     branches: [main]
+    paths:
+      - oauth4webapi-hono/**
   pull_request:
     paths:
       - oauth4webapi-hono/**
-      - .github/workflows/oauth4webapi-hono.yml
 permissions:
   contents: read
 jobs:

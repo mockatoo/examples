@@ -2,10 +2,11 @@ name: Auth.js + Remix
 on:
   push:
     branches: [main]
+    paths:
+      - authjs-remix/**
   pull_request:
     paths:
       - authjs-remix/**
-      - .github/workflows/authjs-remix.yml
 permissions:
   contents: read
 jobs:

@@ -2,10 +2,11 @@ name: Better Auth + SvelteKit
 on:
   push:
     branches: [main]
+    paths:
+      - better-auth-sveltekit/**
   pull_request:
     paths:
       - better-auth-sveltekit/**
-      - .github/workflows/better-auth-sveltekit.yml
 permissions:
   contents: read
 jobs:

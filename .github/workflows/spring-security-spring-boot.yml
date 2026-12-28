@@ -2,10 +2,11 @@ name: Spring Security + Spring Boot
 on:
   push:
     branches: [main]
+    paths:
+      - spring-security-spring-boot/**
   pull_request:
     paths:
       - spring-security-spring-boot/**
-      - .github/workflows/spring-security-spring-boot.yml
 permissions:
   contents: read
 jobs:

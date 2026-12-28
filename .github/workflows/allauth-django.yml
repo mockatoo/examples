@@ -2,10 +2,11 @@ name: Django + allauth
 on:
   push:
     branches: [main]
+    paths:
+      - allauth-django/**
   pull_request:
     paths:
       - allauth-django/**
-      - .github/workflows/allauth-django.yml
 permissions:
   contents: read
 jobs:

@@ -2,10 +2,11 @@ name: Auth.js + SvelteKit
 on:
   push:
     branches: [main]
+    paths:
+      - authjs-sveltekit/**
   pull_request:
     paths:
       - authjs-sveltekit/**
-      - .github/workflows/authjs-sveltekit.yml
 permissions:
   contents: read
 jobs:

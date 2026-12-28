@@ -2,10 +2,11 @@ name: Better Auth + TanStack Start
 on:
   push:
     branches: [main]
+    paths:
+      - better-auth-tanstack-start/**
   pull_request:
     paths:
       - better-auth-tanstack-start/**
-      - .github/workflows/better-auth-tanstack-start.yml
 permissions:
   contents: read
 jobs:

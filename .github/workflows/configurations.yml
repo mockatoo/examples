@@ -2,10 +2,11 @@ name: Configurations
 on:
   push:
     branches: [main]
+    paths:
+      - configurations/**
   pull_request:
     paths:
       - configurations/**
-      - .github/workflows/configurations.yml
 permissions:
   contents: read
 jobs:

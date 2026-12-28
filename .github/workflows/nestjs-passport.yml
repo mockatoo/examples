@@ -2,10 +2,11 @@ name: NestJS + Passport
 on:
   push:
     branches: [main]
+    paths:
+      - nestjs-passport/**
   pull_request:
     paths:
       - nestjs-passport/**
-      - .github/workflows/nestjs-passport.yml
 permissions:
   contents: read
 jobs:

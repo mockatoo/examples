@@ -2,10 +2,11 @@ name: Laravel + Socialite
 on:
   push:
     branches: [main]
+    paths:
+      - socialite-laravel/**
   pull_request:
     paths:
       - socialite-laravel/**
-      - .github/workflows/socialite-laravel.yml
 permissions:
   contents: read
 jobs:

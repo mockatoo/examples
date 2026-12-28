@@ -2,10 +2,11 @@ name: OmniAuth + Rails
 on:
   push:
     branches: [main]
+    paths:
+      - omniauth-rails/**
   pull_request:
     paths:
       - omniauth-rails/**
-      - .github/workflows/omniauth-rails.yml
 permissions:
   contents: read
 jobs:

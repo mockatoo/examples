@@ -2,10 +2,11 @@ name: Ueberauth + Phoenix
 on:
   push:
     branches: [main]
+    paths:
+      - ueberauth-phoenix/**
   pull_request:
     paths:
       - ueberauth-phoenix/**
-      - .github/workflows/ueberauth-phoenix.yml
 permissions:
   contents: read
 jobs:

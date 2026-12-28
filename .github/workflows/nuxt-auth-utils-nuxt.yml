@@ -2,10 +2,11 @@ name: nuxt-auth-utils + Nuxt
 on:
   push:
     branches: [main]
+    paths:
+      - nuxt-auth-utils-nuxt/**
   pull_request:
     paths:
       - nuxt-auth-utils-nuxt/**
-      - .github/workflows/nuxt-auth-utils-nuxt.yml
 permissions:
   contents: read
 jobs:

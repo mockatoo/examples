@@ -2,10 +2,11 @@ name: NuxtAuth + Nuxt
 on:
   push:
     branches: [main]
+    paths:
+      - sidebase-nuxt-auth/**
   pull_request:
     paths:
       - sidebase-nuxt-auth/**
-      - .github/workflows/sidebase-nuxt-auth.yml
 permissions:
   contents: read
 jobs:

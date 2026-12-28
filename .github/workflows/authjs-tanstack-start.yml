@@ -2,10 +2,11 @@ name: Auth.js + TanStack Start
 on:
   push:
     branches: [main]
+    paths:
+      - authjs-tanstack-start/**
   pull_request:
     paths:
       - authjs-tanstack-start/**
-      - .github/workflows/authjs-tanstack-start.yml
 permissions:
   contents: read
 jobs:

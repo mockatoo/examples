@@ -2,10 +2,11 @@ name: Auth.js + Nuxt
 on:
   push:
     branches: [main]
+    paths:
+      - authjs-nuxt/**
   pull_request:
     paths:
       - authjs-nuxt/**
-      - .github/workflows/authjs-nuxt.yml
 permissions:
   contents: read
 jobs:
