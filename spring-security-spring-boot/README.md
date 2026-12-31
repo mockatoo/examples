@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  English · <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/mockatoo/examples/actions/workflows/spring-security-spring-boot.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/spring-security-spring-boot.yml/badge.svg" alt="Spring Security + Spring Boot"></a>
 </p>
 

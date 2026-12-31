@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  English · <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/mockatoo/examples/actions/workflows/ueberauth-phoenix.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/ueberauth-phoenix.yml/badge.svg" alt="Ueberauth + Phoenix"></a>
 </p>
 

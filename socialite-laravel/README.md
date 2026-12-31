@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  English · <a href="https://github.com/mockatoo/examples/blob/main/socialite-laravel/README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/mockatoo/examples/actions/workflows/socialite-laravel.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/socialite-laravel.yml/badge.svg" alt="Laravel + Socialite"></a>
 </p>
 

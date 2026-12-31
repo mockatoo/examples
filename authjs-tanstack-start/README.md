@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  English · <a href="https://github.com/mockatoo/examples/blob/main/authjs-tanstack-start/README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/mockatoo/examples/actions/workflows/authjs-tanstack-start.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/authjs-tanstack-start.yml/badge.svg" alt="Auth.js + TanStack Start"></a>
 </p>
 

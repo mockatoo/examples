@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  English · <a href="https://github.com/mockatoo/examples/blob/main/authlib-flask/README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/mockatoo/examples/actions/workflows/authlib-flask.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/authlib-flask.yml/badge.svg" alt="Authlib + Flask"></a>
 </p>
 

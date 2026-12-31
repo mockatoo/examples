@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  English · <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/mockatoo/examples/actions/workflows/nestjs-passport.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/nestjs-passport.yml/badge.svg" alt="NestJS + Passport"></a>
 </p>
 

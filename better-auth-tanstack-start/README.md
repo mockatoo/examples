@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  English · <a href="https://github.com/mockatoo/examples/blob/main/better-auth-tanstack-start/README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/mockatoo/examples/actions/workflows/better-auth-tanstack-start.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/better-auth-tanstack-start.yml/badge.svg" alt="Better Auth + TanStack Start"></a>
 </p>
 

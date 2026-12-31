@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  English · <a href="https://github.com/mockatoo/examples/blob/main/sidebase-nuxt-auth/README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/mockatoo/examples/actions/workflows/sidebase-nuxt-auth.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/sidebase-nuxt-auth.yml/badge.svg" alt="NuxtAuth + Nuxt"></a>
 </p>
 

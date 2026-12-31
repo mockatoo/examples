@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  English · <a href="https://github.com/mockatoo/examples/blob/main/allauth-django/README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/mockatoo/examples/actions/workflows/allauth-django.yml"><img src="https://github.com/mockatoo/examples/actions/workflows/allauth-django.yml/badge.svg" alt="Django + allauth"></a>
 </p>
 
