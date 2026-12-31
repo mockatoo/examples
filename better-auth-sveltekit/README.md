@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  English · <a href="https://github.com/mockatoo/examples/blob/main/better-auth-sveltekit/README.pt-BR.md">Português (Brasil)</a>
+  English · <a href="https://github.com/mockatoo/examples/blob/main/better-auth-sveltekit/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/better-auth-sveltekit/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/better-auth-sveltekit/README.fr.md">Français</a> · <a href="https://github.com/mockatoo/examples/blob/main/better-auth-sveltekit/README.ja.md">日本語</a>
 </p>
 
 <p align="center">
