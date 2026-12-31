@@ -30,9 +30,9 @@
 	"packageManager": "pnpm@10.15.0",
 	"pnpm": {
 		"overrides": {
-			"@mapbox/node-pre-gyp>tar": "^8.0.2",
+			"@mapbox/node-pre-gyp>tar": "^8.1.5",
 			"execa>cross-spawn": "^7.1.1",
-			"@nuxt/devtools>ws": "^8.23.0"
+			"@nuxt/devtools>ws": "^8.23.4"
 		}
 	}
 }

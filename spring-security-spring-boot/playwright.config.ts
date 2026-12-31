@@ -5,7 +5,7 @@ const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
 	testDir: "./tests",
-	use: { baseURL, trace: "retain-on-failure" },
+	use: { baseURL },
 	webServer: {
 		command: "pnpm build && pnpm start",
 		env: { PORT: port, SPRING_PROFILES_ACTIVE: "mockatoo" },
