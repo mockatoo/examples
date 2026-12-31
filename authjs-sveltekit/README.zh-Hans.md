@@ -55,4 +55,4 @@ Apple 会以跨站表单 POST 的方式请求 `/auth/callback/apple`。在 Svelt
 
 自带的 Playwright 测试运行的是生产构建，因此删除该标志后，请用 `MOCKATOO_FORCE=true pnpm test` 运行测试。
 
-在提供商支持的情况下，应用会请求基本个人资料和邮箱的访问权限。X 的 OAuth 2.0 用户 API 不提供邮箱地址，因此 X 登录请求的是 `users.read`，以及查询用户信息所必需的 `tweet.read` 权限，并用名称来标识用户。Microsoft 登录直接使用 ID token 中的个人资料，不请求 Graph 访问权限。Mockatoo 用于开发和测试，不用于生产环境的身份认证。
+在提供商支持的情况下，应用会请求基本个人资料和邮箱的访问权限。X 的 OAuth 2.0 用户 API 不提供邮箱地址，因此 X 登录请求的是 `users.read`，以及查询用户信息所必需的 `tweet.read` 权限，并用名称来标识用户。Microsoft 登录直接使用 ID 令牌中的个人资料，不请求 Graph 访问权限。Mockatoo 用于开发和测试，不用于生产环境的身份认证。

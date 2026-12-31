@@ -28,7 +28,7 @@
 
 # Hono + oauth4webapi
 
-一个极简的 Hono 示例，不借助任何认证封装库，直接走原生 OAuth/OIDC 流程。`src/app.tsx` 直接调用 oauth4webapi，完成 discovery、带 PKCE 的授权码流程、state 和 nonce 校验、ID token 校验以及用户信息获取。可选的提供商有 Google、Apple、Microsoft、Discord 和 LinkedIn。仓库自带的配置让每个提供商都使用各自对应的 Mockatoo OIDC 端点。仓库里的 `.env` 会让生产构建也启用 mock；`pnpm dev` 则不受此设置影响，始终使用 mock。Hono 通过 `src/page.tsx` 渲染唯一的页面，页面结构和样式都写在这个文件里。HttpOnly cookie 中保存短期有效、经过签名的 OAuth state，以及有效期一小时、用 AES-GCM 加密的会话（`src/session.ts`），因此不需要数据库。令牌绝不会以可读形式传到浏览器。如果提供商的 discovery 文档声明了 `revocation_endpoint`（Google 和 Apple），会话会保留访问令牌，退出登录时再用 oauth4webapi 的 `revocationRequest` 将其撤销；其他提供商的令牌在读取用户信息后即丢弃。
+一个极简的 Hono 示例，不借助任何认证封装库，直接走原生 OAuth/OIDC 流程。`src/app.tsx` 直接调用 oauth4webapi，完成 discovery、带 PKCE 的授权码流程、state 和 nonce 校验、ID 令牌校验以及用户信息获取。可选的提供商有 Google、Apple、Microsoft、Discord 和 LinkedIn。仓库自带的配置让每个提供商都使用各自对应的 Mockatoo OIDC 端点。仓库里的 `.env` 会让生产构建也启用 mock；`pnpm dev` 则不受此设置影响，始终使用 mock。Hono 通过 `src/page.tsx` 渲染唯一的页面，页面结构和样式都写在这个文件里。HttpOnly cookie 中保存短期有效、经过签名的 OAuth state，以及有效期一小时、用 AES-GCM 加密的会话（`src/session.ts`），因此不需要数据库。令牌绝不会以可读形式传到浏览器。如果提供商的 discovery 文档声明了 `revocation_endpoint`（Google 和 Apple），会话会保留访问令牌，退出登录时再用 oauth4webapi 的 `revocationRequest` 将其撤销；其他提供商的令牌在读取用户信息后即丢弃。
 
 可以先试试[在线示例](https://mockatoo-oauth4webapi-hono.vercel.app)。完整的配置步骤见 [Hono 指南](https://mockatoo.globalunderdog.com/zh-Hans/docs/hono)。
 
@@ -61,6 +61,6 @@ pnpm dev
 
 可选变量 `GOOGLE_ISSUER`、`APPLE_ISSUER`、`DISCORD_ISSUER` 和 `LINKEDIN_ISSUER` 用于覆盖各提供商的标准 issuer。Microsoft 特意使用固定租户（在 Mockatoo 下是一个演示用 GUID），这样 discovery 与令牌的 issuer 校验就能保持一致，无需接受租户占位符。
 
-Google、Microsoft 和 Discord 使用 S256 PKCE。Apple 和 LinkedIn 没有声明支持 PKCE，它们的机密客户端使用 state 和客户端密钥认证。LinkedIn 的流程不请求 nonce，其他四个提供商都会请求并校验 nonce。Apple 使用 `openid email name` 和 `form_post` 回调；由于没有用户信息端点，邮箱取自校验后的 ID token。Apple 的回调是跨站 POST，因此事务 cookie 设为 `SameSite=None; Secure`，在 HTTPS 和 Chromium 视为可信的 localhost 上都能正常工作。Discord 使用 `openid identify email`，其 ID token 不含邮箱，所以示例会在校验 subject 后从用户信息中读取。Google、Microsoft 和 LinkedIn 使用 `openid profile email`，并获取用户信息、校验 subject。所有提供商都会校验 ID token 的签名、issuer、audience 和过期时间。
+Google、Microsoft 和 Discord 使用 S256 PKCE。Apple 和 LinkedIn 没有声明支持 PKCE，它们的机密客户端使用 state 和客户端密钥认证。LinkedIn 的流程不请求 nonce，其他四个提供商都会请求并校验 nonce。Apple 使用 `openid email name` 和 `form_post` 回调；由于没有用户信息端点，邮箱取自校验后的 ID 令牌。Apple 的回调是跨站 POST，因此事务 cookie 设为 `SameSite=None; Secure`，在 HTTPS 和 Chromium 视为可信的 localhost 上都能正常工作。Discord 使用 `openid identify email`，其 ID 令牌不含邮箱，所以示例会在校验 subject 后从用户信息中读取。Google、Microsoft 和 LinkedIn 使用 `openid profile email`，并获取用户信息、校验 subject。所有提供商都会校验 ID 令牌的签名、issuer、audience 和过期时间。
 
 生产环境请使用 HTTPS。Mockatoo 用于开发和测试，不用于生产环境的身份认证。

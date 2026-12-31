@@ -56,7 +56,7 @@ pnpm dev
 - **Discord**：Discord 每次登录都会返回 `iss`，如果提供商配置中没有设置 `issuer`，NextAuth 就会拒绝登录。
 - **Apple**：Apple 的回调是从它自己的站点以 POST 方式发出的（`response_mode=form_post`），浏览器不会在这个请求中带上 NextAuth 默认设为 `SameSite=Lax` 的 PKCE cookie。因此，应用将该 cookie 设置为 `SameSite=None; Secure`。
 - **Microsoft**：NextAuth 的 `azure-ad` 提供商无法校验 `common` 租户中带 `{tenantid}` 的 issuer，因此这里使用单一租户。另外，profile 映射中也省去了向 Graph 请求头像的步骤。
-- **LinkedIn**：NextAuth v4 的 LinkedIn 提供商请求的是已停用的 `r_liteprofile` 和 `r_emailaddress` scope，因此应用改为配置 LinkedIn 的 OpenID Connect discovery，并映射 ID token 中的 claim。
+- **LinkedIn**：NextAuth v4 的 LinkedIn 提供商请求的是已停用的 `r_liteprofile` 和 `r_emailaddress` scope，因此应用改为配置 LinkedIn 的 OpenID Connect discovery，并映射 ID 令牌中的 claim。
 - **X**：NextAuth v4 默认使用 X 的 OAuth 1.0a API，设置 `version: "2.0"` 即可选用 OAuth 2.0。
 - **回调 URL**：如果应用没有 `pages/` 目录，向 NuxtAuth 的 `signIn()` 传入相对路径的 `callbackUrl` 会导致崩溃。本示例只有一个页面，因此不传该参数，由 NuxtAuth 返回当前页面。
 

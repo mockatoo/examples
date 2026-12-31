@@ -61,7 +61,7 @@ pnpm test
 | 注册 ID | 环境变量 | 提供商配置 |
 | --- | --- | --- |
 | `google` | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | 创建 Google OAuth Web 客户端。 |
-| `microsoft` | `MICROSOFT_TENANT_ID`, `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET` | 在你的 Entra 租户中注册 Web 应用。请使用具体的租户 ID，确保 issuer 与 ID token 一致。 |
+| `microsoft` | `MICROSOFT_TENANT_ID`, `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET` | 在你的 Entra 租户中注册 Web 应用。请使用具体的租户 ID，确保 issuer 与 ID 令牌一致。 |
 | `github` | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | 注册 GitHub OAuth App。如果用户资料中的邮箱未公开，示例会显示 GitHub 名称或 ID。 |
 | `apple` | `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET` | 使用 Services ID、符合要求的 HTTPS 返回 URL，以及已签名的 Apple 客户端密钥 JWT。 |
 | `discord` | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | 注册 Discord OAuth2 应用。 |

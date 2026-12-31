@@ -53,4 +53,4 @@ pnpm dev
 
 从 `.env` 中删除 `MOCKATOO_FORCE`。此后生产环境会使用真实的提供商，`pnpm dev` 仍使用 mock。自带的 Playwright 测试运行的是生产构建，所以删除之后要用 `MOCKATOO_FORCE=true pnpm test` 来运行。在每个提供商处注册 OAuth 应用，并将回调地址配置为 `https://<your-domain>/api/auth/callback/<provider-id>`。在部署环境中设置 `AUTH_<PROVIDER>_ID` 和 `AUTH_<PROVIDER>_SECRET`（例如 `AUTH_GOOGLE_ID` 和 `AUTH_GOOGLE_SECRET`；Microsoft 使用 `AUTH_MICROSOFT_ENTRA_ID_ID` 和 `AUTH_MICROSOFT_ENTRA_ID_SECRET`，X 使用 `AUTH_TWITTER_ID` 和 `AUTH_TWITTER_SECRET`）。Apple 的客户端密钥比较特殊，必须经过签名。只配置你已有凭据的提供商，并移除用不到的提供商和按钮。
 
-在提供商支持的情况下，应用会请求基本个人资料和邮箱的访问权限。X 的 OAuth 2.0 用户 API 不提供邮箱地址，因此使用 X 登录时，请求的是 `users.read` 以及查询用户信息所需的 `tweet.read` 权限，并以名称标识用户。Microsoft 登录使用 ID token 中的个人资料，不请求 Graph 访问权限。开发和测试时请使用 Mockatoo。
+在提供商支持的情况下，应用会请求基本个人资料和邮箱的访问权限。X 的 OAuth 2.0 用户 API 不提供邮箱地址，因此使用 X 登录时，请求的是 `users.read` 以及查询用户信息所需的 `tweet.read` 权限，并以名称标识用户。Microsoft 登录使用 ID 令牌中的个人资料，不请求 Graph 访问权限。开发和测试时请使用 Mockatoo。
