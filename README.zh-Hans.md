@@ -74,13 +74,13 @@
 
 请使用 Node.js 24 和 pnpm 10。每个示例都有自己的 README，其中包含配置和部署说明。
 
-每个示例都是独立的 pnpm 项目，有自己的 lockfile 和 Biome 配置，因此可以只复制其中一个文件夹。要验证某个示例，在其文件夹中运行 `pnpm install` 和 `pnpm run ci`，后者会执行 lint、类型检查和该示例的登录测试。运行测试需要提供测试账号的 `MOCKATOO_TEST_EMAIL` 和 `MOCKATOO_TEST_PASSWORD`，应用端口由 `PORT` 指定（默认 3000）。连接器源码、文档和 agent skill 都在 [mockatoo/connectors](https://github.com/mockatoo/connectors) 中。
+每个示例都是独立的 pnpm 项目，有自己的 lockfile 和 Biome 配置，因此可以只复制其中一个文件夹。要验证某个示例，在其文件夹中运行 `pnpm install` 和 `pnpm run ci`，后者会执行 lint、类型检查和该示例的登录测试。运行测试需要提供测试账号的 `MOCKATOO_TEST_EMAIL` 和 `MOCKATOO_TEST_PASSWORD`，应用端口由 `PORT` 指定（默认 3000）。连接器源码、文档和智能体 skill 都在 [mockatoo/connectors](https://github.com/mockatoo/connectors) 中。
 
 ## 将 Mockatoo 接入你的应用
 
-### 使用 agent 接入
+### 使用智能体接入
 
-把下面的提示词发给你的 agent：
+把下面的提示词发给你的智能体：
 
 ```text
 Run `npx -y @mockatoo/mockatoo@latest init --install-skill` in this app's
