@@ -51,23 +51,23 @@ Exemples d’applications et de configurations d’authentification pour [Mockat
 
 - [Auth.js + Nuxt 3](authjs-nuxt/) : sessions JWT avec Auth.js Core et des routes serveur Nuxt.
 - [nuxt-auth-utils + Nuxt 4](nuxt-auth-utils-nuxt/) : sessions dans des cookies scellés, avec les handlers OAuth de nuxt-auth-utils que la runtime config fait pointer vers le mock.
-- [NuxtAuth + Nuxt 4](sidebase-nuxt-auth/) : sessions JWT avec `@sidebase/nuxt-auth` et les providers intégrés à NextAuth v4, configurés pour pointer vers le mock.
+- [NuxtAuth + Nuxt 4](sidebase-nuxt-auth/) : sessions JWT avec `@sidebase/nuxt-auth` et les fournisseurs intégrés à NextAuth v4, configurés pour pointer vers le mock.
 - [Auth.js + Remix](authjs-remix/) : sessions JWT avec Auth.js Core et des resource routes Remix.
 - [Auth.js + SvelteKit](authjs-sveltekit/) : sessions JWT avec Auth.js Core et des routes serveur SvelteKit.
 - [Auth.js + TanStack Start](authjs-tanstack-start/) : sessions JWT avec Auth.js Core, `start-authjs` et des routes serveur TanStack Start.
 - [Auth.js + Next.js](authjs-next/) : sessions JWT avec Auth.js.
-- [Better Auth + Next.js](better-auth-next/) : sessions par cookie avec les connecteurs Better Auth propres à chaque provider.
-- [Better Auth + SvelteKit](better-auth-sveltekit/) : sessions par cookie avec les connecteurs Mockatoo pour Better Auth, calqués sur chaque provider. Pour une nouvelle application, `npx sv add @mockatoo` ([`@mockatoo/sv`](https://github.com/mockatoo/sv)) configure en une seule commande Better Auth avec GitHub sur le mock ; le [guide SvelteKit](https://mockatoo.globalunderdog.com/fr/docs/sveltekit) couvre les deux cas.
-- [Better Auth + TanStack Start](better-auth-tanstack-start/) : sessions par cookie avec les connecteurs Mockatoo pour Better Auth (calqués sur chaque provider), une server function qui lit la session dans le loader de la route et un build Nitro pour Vercel.
+- [Better Auth + Next.js](better-auth-next/) : sessions par cookie avec les connecteurs Better Auth propres à chaque fournisseur.
+- [Better Auth + SvelteKit](better-auth-sveltekit/) : sessions par cookie avec les connecteurs Mockatoo pour Better Auth, calqués sur chaque fournisseur. Pour une nouvelle application, `npx sv add @mockatoo` ([`@mockatoo/sv`](https://github.com/mockatoo/sv)) configure en une seule commande Better Auth avec GitHub sur le mock ; le [guide SvelteKit](https://mockatoo.globalunderdog.com/fr/docs/sveltekit) couvre les deux cas.
+- [Better Auth + TanStack Start](better-auth-tanstack-start/) : sessions par cookie avec les connecteurs Mockatoo pour Better Auth (calqués sur chaque fournisseur), une server function qui lit la session dans le loader de la route et un build Nitro pour Vercel.
 - [Hono + oauth4webapi](oauth4webapi-hono/) : exemple avec un framework minimaliste, qui utilise directement OAuth/OIDC sans couche d’abstraction pour l’authentification.
 - [NestJS + Passport](nestjs-passport/) : sessions par cookie signé avec les stratégies génériques OIDC et OAuth2 de Passport.
-- [Spring Security + Spring Boot](spring-security-spring-boot/) : connexion avec les huit providers via un profil Mockatoo à activer explicitement et le client OAuth2 intégré à Spring Security.
-- [Flask + Authlib](authlib-flask/) : connexion avec huit providers, en utilisant les mêmes clients Authlib pour les endpoints réels et ceux du mock.
+- [Spring Security + Spring Boot](spring-security-spring-boot/) : connexion avec les huit fournisseurs via un profil Mockatoo à activer explicitement et le client OAuth2 intégré à Spring Security.
+- [Flask + Authlib](authlib-flask/) : connexion avec huit fournisseurs, en utilisant les mêmes clients Authlib pour les endpoints réels et ceux du mock.
 - [Phoenix + Ueberauth](ueberauth-phoenix/) : connexion via les stratégies Google, GitHub, Apple et Facebook, avec sessions par cookie.
 - [Rails + OmniAuth](omniauth-rails/) : connexion via les stratégies Google, GitHub et Facebook, avec sessions par cookie et protection CSRF.
-- [Laravel + Socialite](socialite-laravel/) : connexion avec huit providers via Socialite et des sessions par cookie chiffré.
-- [Django + allauth](allauth-django/) : connexion avec huit providers via les adaptateurs OAuth et OpenID Connect d’allauth et la base de données SQLite de Django.
-- [Supabase Auth + Next.js](supabase-next/) : connexion avec Google, Microsoft et Apple via les providers OIDC personnalisés de Supabase Auth sur la stack Supabase locale, avec une server action PKCE et les sessions par cookie de `@supabase/ssr`. Fonctionne uniquement en local et en CI.
+- [Laravel + Socialite](socialite-laravel/) : connexion avec huit fournisseurs via Socialite et des sessions par cookie chiffré.
+- [Django + allauth](allauth-django/) : connexion avec huit fournisseurs via les adaptateurs OAuth et OpenID Connect d’allauth et la base de données SQLite de Django.
+- [Supabase Auth + Next.js](supabase-next/) : connexion avec Google, Microsoft et Apple via les fournisseurs OIDC personnalisés de Supabase Auth sur la stack Supabase locale, avec une server action PKCE et les sessions par cookie de `@supabase/ssr`. Fonctionne uniquement en local et en CI.
 - [Configurations d’authentification](configurations/) : configurations Better Auth et Auth.js pour le SaaS, le B2B, les comptes liés et d’autres cas d’usage. Les utilisateurs y sont stockés en mémoire pour les besoins des tests de Mockatoo : prévoyez une vraie base de données avant de copier l’une de ces configurations.
 
 Les deux exemples Next.js comprennent des tests Playwright, Cypress et Selenium.

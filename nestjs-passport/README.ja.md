@@ -47,7 +47,7 @@ http://localhost:3000 を開きます。テストを実行するには、`pnpm e
 
 ## Mockatooのエンドポイント
 
-Google、Apple、Discord、LinkedIn、Microsoftについては、次のMockatooのissuer配下にある`/.well-known/openid-configuration`を読み込みます：
+Google、Apple、Discord、LinkedIn、Microsoftについては、次のMockatooのissuer配下にある`/.well-known/openid-configuration`を読み込みます。
 
 | プロバイダー | モックのissuer |
 | --- | --- |

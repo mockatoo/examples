@@ -28,7 +28,7 @@
 
 # Django + allauth
 
-Exemple de connexion avec Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft ou X. Dans `example/settings.py`, le paramètre qui active Mockatoo détermine les sous-classes de providers et les identifiants client utilisés, définis dans `example/providers.py`. Ces sous-classes font pointer allauth vers Mockatoo. LinkedIn et Microsoft passent par une sous-classe OpenID Connect qui sélectionne le document de découverte de chaque provider. Pour Microsoft, l’identité de l’utilisateur connecté provient de l’ID token Entra, car le provider dédié d’allauth a besoin de l’endpoint Graph `/v1.0/me`. En mode mock, la sous-classe X lit `confirmed_email` dans le profil renvoyé. La connexion avec le vrai X utilise le provider intégré à allauth, et la session affiche le nom d’utilisateur X quand l’e-mail n’est pas disponible. Allauth gère le state OAuth, les callbacks, ainsi que la connexion et la déconnexion Django.
+Exemple de connexion avec Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft ou X. Dans `example/settings.py`, le paramètre qui active Mockatoo détermine les sous-classes de fournisseurs et les identifiants client utilisés, définis dans `example/providers.py`. Ces sous-classes font pointer allauth vers Mockatoo. LinkedIn et Microsoft passent par une sous-classe OpenID Connect qui sélectionne le document de découverte de chaque fournisseur. Pour Microsoft, l’identité de l’utilisateur connecté provient de l’ID token Entra, car le fournisseur dédié d’allauth a besoin de l’endpoint Graph `/v1.0/me`. En mode mock, la sous-classe X lit `confirmed_email` dans le profil renvoyé. La connexion avec le vrai X utilise le fournisseur intégré à allauth, et la session affiche le nom d’utilisateur X quand l’e-mail n’est pas disponible. Allauth gère le state OAuth, les callbacks, ainsi que la connexion et la déconnexion Django.
 
 Le [guide Django](https://mockatoo.globalunderdog.com/fr/docs/django) détaille la configuration pas à pas.
 
@@ -43,9 +43,9 @@ pnpm dev
 
 Ouvrez http://localhost:3000. Mockatoo est activé par le fichier `.env` versionné dans le dépôt. Django enregistre les utilisateurs et les comptes liés d’allauth dans `db.sqlite3`. Pour un déploiement sur plusieurs instances, il faut une base de données partagée afin que chaque instance puisse retrouver l’utilisateur connecté. Pour les tests dans le navigateur, ajoutez à `.env.local` les valeurs `MOCKATOO_TEST_EMAIL` et `MOCKATOO_TEST_PASSWORD` de votre [compte Mockatoo](https://app.mockatoo.globalunderdog.com), puis exécutez `pnpm exec playwright install chromium` et `pnpm test`.
 
-## Utiliser les vrais providers
+## Utiliser les vrais fournisseurs
 
-Supprimez `MOCKATOO_FORCE=true` de `.env` et renseignez les identifiants des providers que vous voulez activer. Repartez d’une base de données vierge pour que l’application démarre avec les identités des vrais providers. Déclarez chaque callback ci-dessous en faisant précéder son chemin de l’origine de votre application.
+Supprimez `MOCKATOO_FORCE=true` de `.env` et renseignez les identifiants des fournisseurs que vous voulez activer. Repartez d’une base de données vierge pour que l’application démarre avec les identités des vrais fournisseurs. Déclarez chaque callback ci-dessous en faisant précéder son chemin de l’origine de votre application.
 
 | Provider | Variables d’environnement | Chemin de callback |
 | --- | --- | --- |
@@ -60,4 +60,4 @@ Supprimez `MOCKATOO_FORCE=true` de `.env` et renseignez les identifiants des pro
 
 Pour LinkedIn, activez Sign In with LinkedIn using OpenID Connect. Pour X, utilisez une application web OAuth 2.0 de type client confidentiel. Apple exige une URL de retour en HTTPS. Si l’application est servie en HTTPS, définissez `DJANGO_SECURE_COOKIES=true` et configurez au besoin les paramètres de proxy HTTPS de Django.
 
-En mode mock, allauth peut connecter un utilisateur de démo existant à partir de son e-mail Mockatoo vérifié : le même compte de test fonctionne ainsi avec les boutons des différents providers. Ce réglage repose sur le fait que Mockatoo authentifie le propriétaire de l’e-mail ; il est désactivé pour les vrais providers.
+En mode mock, allauth peut connecter un utilisateur de démo existant à partir de son e-mail Mockatoo vérifié : le même compte de test fonctionne ainsi avec les boutons des différents fournisseurs. Ce réglage repose sur le fait que Mockatoo authentifie le propriétaire de l’e-mail ; il est désactivé pour les vrais fournisseurs.

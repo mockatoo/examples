@@ -28,13 +28,13 @@
 
 # Supabase Auth + Next.js
 
-Cet exemple met en place la connexion avec Google, Microsoft et Apple via la méthode `signInWithOAuth` de Supabase Auth, appelée côté serveur dans une server action Next.js, avec le flow PKCE. L’adaptateur de cookies de `@supabase/ssr` stocke le verifier PKCE et la session dans des cookies, et la route de callback échange le code contre une session. Mockatoo est déclaré dans Supabase sous forme de providers OIDC personnalisés, il n’y a donc pas de package connecteur : la configuration de l’authentification se trouve dans `lib/providers.ts`, et `mockatoo supabase init` (fourni par la dépendance de développement `@mockatoo/mockatoo`) crée les trois providers.
+Cet exemple met en place la connexion avec Google, Microsoft et Apple via la méthode `signInWithOAuth` de Supabase Auth, appelée côté serveur dans une server action Next.js, avec le flux PKCE. L’adaptateur de cookies de `@supabase/ssr` stocke le verifier PKCE et la session dans des cookies, et la route de callback échange le code contre une session. Mockatoo est déclaré dans Supabase sous forme de fournisseurs OIDC personnalisés, il n’y a donc pas de package connecteur : la configuration de l’authentification se trouve dans `lib/providers.ts`, et `mockatoo supabase init` (fourni par la dépendance de développement `@mockatoo/mockatoo`) crée les trois fournisseurs.
 
 Le [guide Supabase](https://mockatoo.globalunderdog.com/fr/docs/supabase) détaille la configuration pas à pas.
 
 ## Providers
 
-Les trois sont des providers OIDC personnalisés de Supabase, créés par `mockatoo supabase init` :
+Les trois sont des fournisseurs OIDC personnalisés de Supabase, créés par `mockatoo supabase init` :
 
 - Google utilise l’issuer Mockatoo `/google`.
 - Microsoft utilise un issuer single-tenant fixe : Supabase exige que l’issuer du document de découverte corresponde exactement, or le document multi-tenant `common` contient un placeholder `{tenantid}`. Microsoft n’envoie pas de claim `email_verified` ; la connexion fonctionne sur la stack locale, qui ne demande pas de confirmation de l’adresse e-mail.
@@ -53,14 +53,14 @@ pnpm install
 pnpm supabase:start
 ```
 
-`pnpm supabase:start` démarre la stack, crée les trois providers Mockatoo et affiche l’URL et la clé publishable de Supabase. Copiez ces deux valeurs dans `.env.local` :
+`pnpm supabase:start` démarre la stack, crée les trois fournisseurs Mockatoo et affiche l’URL et la clé publishable de Supabase. Copiez ces deux valeurs dans `.env.local` :
 
 ```sh
 NEXT_PUBLIC_SUPABASE_URL=<Supabase URL>
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<Publishable key>
 ```
 
-Lancez ensuite `pnpm dev` et ouvrez http://localhost:3000. `supabase db reset` supprime les providers personnalisés ; relancez `pnpm supabase:providers` pour les recréer. Quand vous avez terminé, arrêtez la stack avec `pnpm supabase:stop`. `pnpm run ci` démarre la stack pour le lint, la vérification des types et les tests, puis l’arrête à la fin, qu’ils réussissent ou échouent.
+Lancez ensuite `pnpm dev` et ouvrez http://localhost:3000. `supabase db reset` supprime les fournisseurs personnalisés ; relancez `pnpm supabase:providers` pour les recréer. Quand vous avez terminé, arrêtez la stack avec `pnpm supabase:stop`. `pnpm run ci` démarre la stack pour le lint, la vérification des types et les tests, puis l’arrête à la fin, qu’ils réussissent ou échouent.
 
 ## Tests dans le navigateur
 
@@ -76,4 +76,4 @@ Le test récupère lui-même l’URL et la clé publishable de la stack.
 
 ## Avant la mise en production
 
-Supprimez `MOCKATOO_FORCE` de `.env`. La production utilise alors les providers `google`, `azure` et `apple` intégrés à Supabase : activez chacun d’eux dans les paramètres Auth de votre projet hébergé, avec vos propres identifiants et l’URL de callback `https://<project-ref>.supabase.co/auth/v1/callback`. Ne créez jamais les providers personnalisés Mockatoo sur un projet de production : le client secret partagé est public, donc toute personne ayant un compte Mockatoo pourrait se connecter.
+Supprimez `MOCKATOO_FORCE` de `.env`. La production utilise alors les fournisseurs `google`, `azure` et `apple` intégrés à Supabase : activez chacun d’eux dans les paramètres Auth de votre projet hébergé, avec vos propres identifiants et l’URL de callback `https://<project-ref>.supabase.co/auth/v1/callback`. Ne créez jamais les fournisseurs personnalisés Mockatoo sur un projet de production : le client secret partagé est public, donc toute personne ayant un compte Mockatoo pourrait se connecter.

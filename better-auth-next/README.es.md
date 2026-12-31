@@ -28,7 +28,7 @@
 
 # Better Auth + Next.js
 
-Pequeña aplicación de inicio de sesión con App Router. Usa las sesiones basadas en cookies de Better Auth y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. La autenticación se configura en `lib/auth.ts`. Tanto el estado de OAuth como la sesión se guardan en cookies. Como no hay ninguna base de datos configurada, Better Auth mantiene los usuarios y las cuentas en memoria y se pierden al reiniciar, pero el inicio de sesión no depende de ellos.
+Pequeña aplicación de inicio de sesión con App Router. Usa las sesiones basadas en cookies de Better Auth y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. La autenticación se configura en `lib/auth.ts`. Tanto el state de OAuth como la sesión se guardan en cookies. Como no hay ninguna base de datos configurada, Better Auth mantiene los usuarios y las cuentas en memoria y se pierden al reiniciar, pero el inicio de sesión no depende de ellos.
 
 Prueba el [ejemplo en vivo](https://mockatoo-better-auth-next.vercel.app). La [guía de Next.js](https://mockatoo.globalunderdog.com/es/docs/nextjs) explica la configuración paso a paso.
 
@@ -67,7 +67,7 @@ Las [pruebas de Cypress](cypress/e2e/) incluyen un ejemplo mínimo de inicio de 
 
 ### Por qué Cypress necesita HTTPS
 
-En producción, Better Auth usa cookies con el atributo Secure, incluida la del estado de OAuth. Chromium las acepta en localhost por HTTP, pero el almacén de cookies que Cypress gestiona en el servidor las descarta en las solicitudes HTTP. Por eso, la prueba sirve la aplicación a través de un proxy HTTPS local en `https://localhost:3443`, de modo que la cookie de estado llegue al callback.
+En producción, Better Auth usa cookies con el atributo Secure, incluida la del state de OAuth. Chromium las acepta en localhost por HTTP, pero el almacén de cookies que Cypress gestiona en el servidor las descarta en las solicitudes HTTP. Por eso, la prueba sirve la aplicación a través de un proxy HTTPS local en `https://localhost:3443`, de modo que la cookie de estado llegue al callback.
 
 ## Desplegar
 

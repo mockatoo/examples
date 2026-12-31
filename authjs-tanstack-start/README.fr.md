@@ -28,9 +28,9 @@
 
 # Auth.js + TanStack Start
 
-Exemple de connexion avec les providers Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft et X simulés par Mockatoo, et la stratégie de session par défaut d’Auth.js (JWT). Le state OAuth et la session sont stockés dans des cookies : il n’y a ni base de données ni adaptateur. La configuration de l’authentification se trouve dans `src/lib/auth.server.ts`.
+Exemple de connexion avec les fournisseurs Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft et X simulés par Mockatoo, et la stratégie de session par défaut d’Auth.js (JWT). Le state OAuth et la session sont stockés dans des cookies : il n’y a ni base de données ni adaptateur. La configuration de l’authentification se trouve dans `src/lib/auth.server.ts`.
 
-L’exemple s’appuie sur Auth.js Core avec [`start-authjs`](https://github.com/birkskyum/start-authjs), l’adaptateur utilisé par TanStack dans son propre exemple Auth.js, et sur les connecteurs de [`@mockatoo/connect-authjs`](https://github.com/mockatoo/connectors), qui reprennent la forme des différents providers.
+L’exemple s’appuie sur Auth.js Core avec [`start-authjs`](https://github.com/birkskyum/start-authjs), l’adaptateur utilisé par TanStack dans son propre exemple Auth.js, et sur les connecteurs de [`@mockatoo/connect-authjs`](https://github.com/mockatoo/connectors), qui reprennent la forme des différents fournisseurs.
 
 ## Lancer l’exemple en local
 
@@ -53,4 +53,4 @@ Déployez ce répertoire sur Vercel et définissez `AUTH_SECRET`, avec une valeu
 
 Supprimez `MOCKATOO_FORCE` de `.env`. La production utilise alors les vrais fournisseurs, tandis que `pnpm dev` conserve le mock. Comme le test Playwright fourni s’exécute sur un build de production, lancez-le désormais avec `MOCKATOO_FORCE=true pnpm test`. Enregistrez une application OAuth auprès de chaque fournisseur, avec `https://<your-domain>/api/auth/callback/<provider-id>` comme URL de callback. Définissez `AUTH_<PROVIDER>_ID` et `AUTH_<PROVIDER>_SECRET` dans l’environnement de déploiement (par exemple `AUTH_GOOGLE_ID` et `AUTH_GOOGLE_SECRET` ; pour Microsoft, `AUTH_MICROSOFT_ENTRA_ID_ID` et `AUTH_MICROSOFT_ENTRA_ID_SECRET` ; pour X, `AUTH_TWITTER_ID` et `AUTH_TWITTER_SECRET`). Apple exige son propre client secret signé. Ne configurez que les fournisseurs pour lesquels vous avez des identifiants, et supprimez les fournisseurs et boutons inutilisés.
 
-L’application demande l’accès au profil de base et à l’adresse e-mail lorsque c’est possible. L’API utilisateur OAuth 2.0 de X ne fournit pas d’adresse e-mail : pour ce provider, l’application demande donc `users.read` ainsi que la permission `tweet.read`, nécessaire pour récupérer l’utilisateur, et identifie ce dernier par son nom. Pour Microsoft, elle utilise le profil contenu dans l’ID token au lieu de demander l’accès à Graph. Utilisez Mockatoo pour le développement et les tests.
+L’application demande l’accès au profil de base et à l’adresse e-mail lorsque c’est possible. L’API utilisateur OAuth 2.0 de X ne fournit pas d’adresse e-mail : pour ce fournisseur, l’application demande donc `users.read` ainsi que la permission `tweet.read`, nécessaire pour récupérer l’utilisateur, et identifie ce dernier par son nom. Pour Microsoft, elle utilise le profil contenu dans l’ID token au lieu de demander l’accès à Graph. Utilisez Mockatoo pour le développement et les tests.

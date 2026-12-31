@@ -34,7 +34,7 @@ OmniAuthのGoogle、GitHub、Facebook用ストラテジーを`omniauth-rails_csr
 
 ## ローカルでの実行
 
-Ruby 3.2、Bundler、Node.js 24、pnpm 10をインストールします。続いて`.env.local`を作成し、生成した`SESSION_SECRET`（32文字以上）とMockatooのテスト用認証情報を設定します：
+Ruby 3.2、Bundler、Node.js 24、pnpm 10をインストールします。続いて`.env.local`を作成し、生成した`SESSION_SECRET`（32文字以上）とMockatooのテスト用認証情報を設定します。
 
 ```sh
 printf 'SESSION_SECRET=%s\n' "$(openssl rand -base64 32)" > .env.local

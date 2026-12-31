@@ -34,7 +34,7 @@ UeberauthのGoogle、GitHub、Apple、Facebook用ストラテジーを使ったP
 
 ## ローカルでの実行
 
-Elixir 1.14（OTP 24）、Node.js 24、pnpm 10をインストールします。次に`.env.local`を作成し、生成した`SESSION_SECRET`（64文字以上）とMockatooのテスト用認証情報を設定します：
+Elixir 1.14（OTP 24）、Node.js 24、pnpm 10をインストールします。次に`.env.local`を作成し、生成した`SESSION_SECRET`（64文字以上）とMockatooのテスト用認証情報を設定します。
 
 ```sh
 printf 'SESSION_SECRET=%s\n' "$(openssl rand -base64 48)" > .env.local

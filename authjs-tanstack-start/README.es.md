@@ -28,7 +28,7 @@
 
 # Auth.js + TanStack Start
 
-Ejemplo de inicio de sesión con la estrategia de sesión predeterminada de Auth.js (JWT) y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. El estado de OAuth y la sesión se guardan en cookies; no hay base de datos ni adaptador. La configuración de autenticación está en `src/lib/auth.server.ts`.
+Ejemplo de inicio de sesión con la estrategia de sesión predeterminada de Auth.js (JWT) y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. El state de OAuth y la sesión se guardan en cookies; no hay base de datos ni adaptador. La configuración de autenticación está en `src/lib/auth.server.ts`.
 
 Usa Auth.js Core con [`start-authjs`](https://github.com/birkskyum/start-authjs), el mismo adaptador que emplea el ejemplo de Auth.js de TanStack, y los conectores de [`@mockatoo/connect-authjs`](https://github.com/mockatoo/connectors), que imitan a cada proveedor.
 

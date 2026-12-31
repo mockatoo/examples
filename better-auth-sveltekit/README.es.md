@@ -28,7 +28,7 @@
 
 # Better Auth + SvelteKit
 
-Pequeña app de SvelteKit con inicio de sesión que usa la sesión basada en cookies de Better Auth y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. La configuración de autenticación está en `src/lib/auth.ts`. Tanto el estado de OAuth como la sesión se guardan en cookies. Como no hay ninguna base de datos configurada, Better Auth mantiene los usuarios y las cuentas en memoria, así que se pierden al reiniciar, pero el inicio de sesión no depende de ellos.
+Pequeña app de SvelteKit con inicio de sesión que usa la sesión basada en cookies de Better Auth y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. La configuración de autenticación está en `src/lib/auth.ts`. Tanto el state de OAuth como la sesión se guardan en cookies. Como no hay ninguna base de datos configurada, Better Auth mantiene los usuarios y las cuentas en memoria, así que se pierden al reiniciar, pero el inicio de sesión no depende de ellos.
 
 Prueba el [ejemplo en vivo](https://mockatoo-better-auth-sveltekit.vercel.app). En la [guía de SvelteKit](https://mockatoo.globalunderdog.com/es/docs/sveltekit) se explica la configuración paso a paso.
 

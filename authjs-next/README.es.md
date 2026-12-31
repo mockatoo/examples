@@ -28,7 +28,7 @@
 
 # Auth.js + Next.js
 
-Ejemplo de inicio de sesión con la estrategia de sesión JWT de Auth.js y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. El estado de OAuth y la sesión se guardan en cookies, sin base de datos. La configuración de autenticación está en `lib/auth.ts`.
+Ejemplo de inicio de sesión con la estrategia de sesión JWT de Auth.js y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. El state de OAuth y la sesión se guardan en cookies, sin base de datos. La configuración de autenticación está en `lib/auth.ts`.
 
 El ejemplo también muestra cómo informa Auth.js de los errores de inicio de sesión:
 

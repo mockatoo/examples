@@ -28,7 +28,7 @@
 
 # Auth.js + SvelteKit
 
-Ejemplo de inicio de sesión con la estrategia de sesión predeterminada de Auth.js (JWT) y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. El estado de OAuth y la sesión se guardan en cookies, sin base de datos ni adaptador. La configuración de autenticación está en `src/lib/auth.server.ts`.
+Ejemplo de inicio de sesión con la estrategia de sesión predeterminada de Auth.js (JWT) y los proveedores simulados de Mockatoo: Apple, Google, GitHub, Discord, Facebook, LinkedIn, Microsoft y X. El state de OAuth y la sesión se guardan en cookies, sin base de datos ni adaptador. La configuración de autenticación está en `src/lib/auth.server.ts`.
 
 Prueba el [ejemplo en vivo](https://mockatoo-authjs-sveltekit.vercel.app). En la [guía de SvelteKit](https://mockatoo.globalunderdog.com/es/docs/sveltekit) se explica la configuración paso a paso.
 

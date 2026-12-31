@@ -28,7 +28,7 @@
 
 # nuxt-auth-utils + Nuxt 4
 
-Ejemplo de inicio de sesión con [nuxt-auth-utils](https://github.com/atinux/nuxt-auth-utils) y los proveedores simulados de Mockatoo para Google, GitHub, Facebook, Microsoft y X. El estado de OAuth y la sesión se guardan en cookies selladas, sin base de datos. Los endpoints del mock están en `lib/oauth.ts` y cada proveedor tiene su ruta en `server/routes/auth/`.
+Ejemplo de inicio de sesión con [nuxt-auth-utils](https://github.com/atinux/nuxt-auth-utils) y los proveedores simulados de Mockatoo para Google, GitHub, Facebook, Microsoft y X. El state de OAuth y la sesión se guardan en cookies selladas, sin base de datos. Los endpoints del mock están en `lib/oauth.ts` y cada proveedor tiene su ruta en `server/routes/auth/`.
 
 Prueba el [ejemplo en vivo](https://mockatoo-nuxt-auth-utils-nuxt.vercel.app). En la [guía de Nuxt](https://mockatoo.globalunderdog.com/es/docs/nuxt) se explica la configuración paso a paso.
 
