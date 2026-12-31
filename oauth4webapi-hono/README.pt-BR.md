@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mockatoo/examples/blob/main/oauth4webapi-hono/README.md">English</a> · Português (Brasil) · <a href="https://github.com/mockatoo/examples/blob/main/oauth4webapi-hono/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/oauth4webapi-hono/README.fr.md">Français</a> · <a href="https://github.com/mockatoo/examples/blob/main/oauth4webapi-hono/README.ja.md">日本語</a>
+  <a href="https://github.com/mockatoo/examples/blob/main/oauth4webapi-hono/README.md">English</a> · Português (Brasil) · <a href="https://github.com/mockatoo/examples/blob/main/oauth4webapi-hono/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/oauth4webapi-hono/README.fr.md">Français</a> · <a href="https://github.com/mockatoo/examples/blob/main/oauth4webapi-hono/README.ja.md">日本語</a> · <a href="https://github.com/mockatoo/examples/blob/main/oauth4webapi-hono/README.zh-Hans.md">简体中文</a>
 </p>
 
 <p align="center">

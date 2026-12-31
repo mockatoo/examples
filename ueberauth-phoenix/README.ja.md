@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.md">English</a> · <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.fr.md">Français</a> · 日本語
+  <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.md">English</a> · <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.fr.md">Français</a> · 日本語 · <a href="https://github.com/mockatoo/examples/blob/main/ueberauth-phoenix/README.zh-Hans.md">简体中文</a>
 </p>
 
 <p align="center">

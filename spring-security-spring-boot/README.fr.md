@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.md">English</a> · <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.es.md">Español</a> · Français · <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.ja.md">日本語</a>
+  <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.md">English</a> · <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.es.md">Español</a> · Français · <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.ja.md">日本語</a> · <a href="https://github.com/mockatoo/examples/blob/main/spring-security-spring-boot/README.zh-Hans.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=mockatoo
 
 Ouvrez http://localhost:8080, choisissez un fournisseur, puis connectez-vous avec l’adresse e-mail et le mot de passe généré de votre [compte Mockatoo](https://app.mockatoo.globalunderdog.com). Mockatoo accepte les callbacks vers localhost sans qu’il faille enregistrer d’application chez le fournisseur. Si `PORT` est défini, l’application écoute sur ce port.
 
-Une fois la connexion effectuée, **Your session** affiche en JSON le fournisseur et une sélection de claims OpenID Connect ou d’attributs du profil OAuth.
+Une fois la connexion effectuée, **Votre session** affiche en JSON le fournisseur et une sélection de claims OpenID Connect ou d’attributs du profil OAuth.
 
 ## Lancer les tests dans le navigateur
 

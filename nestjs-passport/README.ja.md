@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.md">English</a> · <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.fr.md">Français</a> · 日本語
+  <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.md">English</a> · <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.fr.md">Français</a> · 日本語 · <a href="https://github.com/mockatoo/examples/blob/main/nestjs-passport/README.zh-Hans.md">简体中文</a>
 </p>
 
 <p align="center">

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mockatoo/examples/blob/main/omniauth-rails/README.md">English</a> · <a href="https://github.com/mockatoo/examples/blob/main/omniauth-rails/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/omniauth-rails/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/omniauth-rails/README.fr.md">Français</a> · 日本語
+  <a href="https://github.com/mockatoo/examples/blob/main/omniauth-rails/README.md">English</a> · <a href="https://github.com/mockatoo/examples/blob/main/omniauth-rails/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/omniauth-rails/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/omniauth-rails/README.fr.md">Français</a> · 日本語 · <a href="https://github.com/mockatoo/examples/blob/main/omniauth-rails/README.zh-Hans.md">简体中文</a>
 </p>
 
 <p align="center">

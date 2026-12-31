@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  English · <a href="https://github.com/mockatoo/examples/blob/main/nuxt-auth-utils-nuxt/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/nuxt-auth-utils-nuxt/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/nuxt-auth-utils-nuxt/README.fr.md">Français</a> · <a href="https://github.com/mockatoo/examples/blob/main/nuxt-auth-utils-nuxt/README.ja.md">日本語</a>
+  English · <a href="https://github.com/mockatoo/examples/blob/main/nuxt-auth-utils-nuxt/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/mockatoo/examples/blob/main/nuxt-auth-utils-nuxt/README.es.md">Español</a> · <a href="https://github.com/mockatoo/examples/blob/main/nuxt-auth-utils-nuxt/README.fr.md">Français</a> · <a href="https://github.com/mockatoo/examples/blob/main/nuxt-auth-utils-nuxt/README.ja.md">日本語</a> · <a href="https://github.com/mockatoo/examples/blob/main/nuxt-auth-utils-nuxt/README.zh-Hans.md">简体中文</a>
 </p>
 
 <p align="center">
