@@ -42,7 +42,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=mockatoo
 
 Abre http://localhost:8080, elige un proveedor y usa el correo y la contraseña generada de tu [cuenta de Mockatoo](https://app.mockatoo.globalunderdog.com). Mockatoo acepta los callbacks a localhost sin que tengas que registrar una aplicación con el proveedor. Si defines `PORT`, la aplicación escucha en ese puerto.
 
-Tras iniciar sesión, **Tu sesión** muestra en JSON el proveedor y una selección de claims de OpenID Connect o de atributos del perfil de OAuth.
+Tras iniciar sesión, **Your session** muestra en JSON el proveedor y una selección de claims de OpenID Connect o de atributos del perfil de OAuth.
 
 ## Ejecutar las pruebas de navegador
 
